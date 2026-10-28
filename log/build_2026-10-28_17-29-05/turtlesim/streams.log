@@ -1,0 +1,553 @@
+[0.258s] Invoking command in '/home/pi/ros2_ws/build/turtlesim': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake /home/pi/ros2_ws/src/ros_tutorials/turtlesim -DCMAKE_INSTALL_PREFIX=/home/pi/ros2_ws/install/turtlesim
+[1.240s] -- The C compiler identification is GNU 11.4.0
+[1.921s] -- The CXX compiler identification is GNU 11.4.0
+[1.967s] -- Detecting C compiler ABI info
+[2.300s] -- Detecting C compiler ABI info - done
+[2.325s] -- Check for working C compiler: /usr/bin/cc - skipped
+[2.327s] -- Detecting C compile features
+[2.330s] -- Detecting C compile features - done
+[2.344s] -- Detecting CXX compiler ABI info
+[2.686s] -- Detecting CXX compiler ABI info - done
+[2.712s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.712s] -- Detecting CXX compile features
+[2.714s] -- Detecting CXX compile features - done
+[2.761s] -- Found ament_cmake: 2.0.4 (/opt/ros/iron/share/ament_cmake/cmake)
+[3.604s] -- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+[4.239s] -- Found ament_index_cpp: 1.5.2 (/opt/ros/iron/share/ament_index_cpp/cmake)
+[4.265s] -- Found geometry_msgs: 5.0.0 (/opt/ros/iron/share/geometry_msgs/cmake)
+[4.661s] -- Found rosidl_generator_c: 4.0.1 (/opt/ros/iron/share/rosidl_generator_c/cmake)
+[4.761s] -- Found rosidl_generator_cpp: 4.0.1 (/opt/ros/iron/share/rosidl_generator_cpp/cmake)
+[4.889s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[5.028s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[5.683s] -- Found rclcpp: 21.0.5 (/opt/ros/iron/share/rclcpp/cmake)
+[6.458s] -- Found rmw_implementation_cmake: 7.1.0 (/opt/ros/iron/share/rmw_implementation_cmake/cmake)
+[6.486s] -- Found rmw_fastrtps_cpp: 7.1.3 (/opt/ros/iron/share/rmw_fastrtps_cpp/cmake)
+[7.209s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[7.495s] -- Found FastRTPS: /opt/ros/iron/include  
+[7.958s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[8.763s] -- Found rclcpp_action: 21.0.5 (/opt/ros/iron/share/rclcpp_action/cmake)
+[9.393s] -- Found rosidl_default_generators: 1.5.0 (/opt/ros/iron/share/rosidl_default_generators/cmake)
+[9.512s] -- Found rosidl_adapter: 4.0.1 (/opt/ros/iron/share/rosidl_adapter/cmake)
+[9.555s] -- Found std_srvs: 5.0.0 (/opt/ros/iron/share/std_srvs/cmake)
+[11.436s] -- Found ament_cmake_ros: 0.11.2 (/opt/ros/iron/share/ament_cmake_ros/cmake)
+[12.964s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[13.533s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[13.642s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[13.662s] -- Found python_cmake_module: 0.10.2 (/opt/ros/iron/share/python_cmake_module/cmake)
+[13.791s] -- Found PythonLibs: /usr/lib/aarch64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[13.791s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[13.792s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[13.792s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+[13.894s] -- Found PythonExtra: .so  
+[14.160s] -- Configuring done
+[14.553s] -- Generating done
+[14.572s] -- Build files have been written to: /home/pi/ros2_ws/build/turtlesim
+[14.637s] Invoked command in '/home/pi/ros2_ws/build/turtlesim' returned '0': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake /home/pi/ros2_ws/src/ros_tutorials/turtlesim -DCMAKE_INSTALL_PREFIX=/home/pi/ros2_ws/install/turtlesim
+[14.647s] Invoking command in '/home/pi/ros2_ws/build/turtlesim': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --build /home/pi/ros2_ws/build/turtlesim -- -j4 -l4
+[14.864s] [  0%] [34m[1mGenerating type hashes for ROS interfaces[0m
+[14.899s] [  0%] Built target ament_cmake_python_copy_turtlesim
+[16.231s] running egg_info
+[16.234s] creating turtlesim.egg-info
+[16.235s] writing turtlesim.egg-info/PKG-INFO
+[16.236s] writing dependency_links to turtlesim.egg-info/dependency_links.txt
+[16.237s] writing top-level names to turtlesim.egg-info/top_level.txt
+[16.238s] writing manifest file 'turtlesim.egg-info/SOURCES.txt'
+[16.250s] reading manifest file 'turtlesim.egg-info/SOURCES.txt'
+[16.253s] writing manifest file 'turtlesim.egg-info/SOURCES.txt'
+[16.446s] [  0%] Built target ament_cmake_python_build_turtlesim_egg
+[16.550s] [  0%] Built target turtlesim__rosidl_generator_type_description
+[16.596s] [  1%] [34m[1mGenerating C code for ROS interfaces[0m
+[16.640s] [  2%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[21.799s] [  2%] Built target turtlesim__cpp
+[23.224s] [  3%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/action/detail/rotate_absolute__functions.c.o[0m
+[23.233s] [  5%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/action/detail/rotate_absolute__description.c.o[0m
+[23.234s] [  5%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/action/detail/rotate_absolute__type_support.c.o[0m
+[23.260s] [  6%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/msg/detail/color__description.c.o[0m
+[23.623s] [  7%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/msg/detail/color__functions.c.o[0m
+[23.668s] [  7%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/msg/detail/color__type_support.c.o[0m
+[23.975s] [  8%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/msg/detail/pose__functions.c.o[0m
+[23.984s] [  9%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/msg/detail/pose__description.c.o[0m
+[24.001s] [ 10%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/msg/detail/pose__type_support.c.o[0m
+[24.249s] [ 11%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/kill__description.c.o[0m
+[24.268s] [ 12%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/kill__functions.c.o[0m
+[24.386s] [ 13%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/kill__type_support.c.o[0m
+[24.416s] [ 13%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/set_pen__description.c.o[0m
+[24.654s] [ 14%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/set_pen__functions.c.o[0m
+[24.688s] [ 15%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/set_pen__type_support.c.o[0m
+[24.800s] [ 16%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/spawn__description.c.o[0m
+[24.818s] [ 17%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/spawn__functions.c.o[0m
+[24.938s] [ 18%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/spawn__type_support.c.o[0m
+[25.117s] [ 19%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/teleport_absolute__description.c.o[0m
+[25.181s] [ 20%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/teleport_absolute__functions.c.o[0m
+[25.401s] [ 20%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/teleport_absolute__type_support.c.o[0m
+[25.462s] [ 21%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/teleport_relative__description.c.o[0m
+[25.512s] [ 22%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/teleport_relative__functions.c.o[0m
+[25.697s] [ 23%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_c.dir/rosidl_generator_c/turtlesim/srv/detail/teleport_relative__type_support.c.o[0m
+[25.957s] [ 24%] [32m[1mLinking C shared library libturtlesim__rosidl_generator_c.so[0m
+[26.175s] [ 24%] Built target turtlesim__rosidl_generator_c
+[26.222s] [ 26%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[26.230s] [ 26%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[26.236s] [ 27%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[26.261s] [ 28%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[30.270s] [ 29%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/action/rotate_absolute__type_support.cpp.o[0m
+[32.100s] [ 30%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/action/detail/rotate_absolute__type_support.c.o[0m
+[32.825s] [ 31%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/msg/detail/color__type_support.c.o[0m
+[33.214s] [ 32%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/msg/detail/pose__type_support.c.o[0m
+[33.246s] [ 33%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/action/detail/rotate_absolute__type_support_c.cpp.o[0m
+[33.419s] [ 33%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/action/detail/dds_fastrtps/rotate_absolute__type_support.cpp.o[0m
+[33.561s] [ 34%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/srv/detail/kill__type_support.c.o[0m
+[33.859s] [ 35%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/srv/detail/set_pen__type_support.c.o[0m
+[34.236s] [ 35%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/srv/detail/spawn__type_support.c.o[0m
+[34.681s] [ 36%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/srv/detail/teleport_absolute__type_support.c.o[0m
+[35.104s] [ 37%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turtlesim/srv/detail/teleport_relative__type_support.c.o[0m
+[35.649s] [ 38%] [32m[1mLinking C shared library libturtlesim__rosidl_typesupport_introspection_c.so[0m
+[36.105s] [ 38%] Built target turtlesim__rosidl_typesupport_introspection_c
+[36.200s] [ 39%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[36.796s] [ 40%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/msg/detail/color__type_support_c.cpp.o[0m
+[37.256s] [ 40%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/msg/color__type_support.cpp.o[0m
+[39.725s] [ 41%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/msg/pose__type_support.cpp.o[0m
+[39.764s] [ 42%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/msg/detail/pose__type_support_c.cpp.o[0m
+[41.257s] [ 43%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/msg/detail/dds_fastrtps/color__type_support.cpp.o[0m
+[41.548s] [ 44%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/action/rotate_absolute__type_support.cpp.o[0m
+[42.075s] [ 45%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/msg/color__type_support.cpp.o[0m
+[42.369s] [ 46%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/srv/detail/kill__type_support_c.cpp.o[0m
+[42.431s] [ 47%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/msg/pose__type_support.cpp.o[0m
+[42.900s] [ 48%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/srv/kill__type_support.cpp.o[0m
+[42.977s] [ 49%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/srv/kill__type_support.cpp.o[0m
+[43.257s] [ 50%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/srv/set_pen__type_support.cpp.o[0m
+[43.587s] [ 50%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/srv/spawn__type_support.cpp.o[0m
+[44.104s] [ 51%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/srv/teleport_absolute__type_support.cpp.o[0m
+[44.429s] [ 52%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_c.dir/rosidl_typesupport_c/turtlesim/srv/teleport_relative__type_support.cpp.o[0m
+[44.865s] [ 53%] [32m[1mLinking CXX shared library libturtlesim__rosidl_typesupport_c.so[0m
+[45.349s] [ 53%] Built target turtlesim__rosidl_typesupport_c
+[45.366s] [ 54%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/msg/detail/dds_fastrtps/pose__type_support.cpp.o[0m
+[45.416s] [ 55%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/srv/set_pen__type_support.cpp.o[0m
+[45.645s] [ 56%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/srv/detail/set_pen__type_support_c.cpp.o[0m
+[47.107s] [ 57%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/srv/spawn__type_support.cpp.o[0m
+[49.162s] [ 57%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/srv/detail/spawn__type_support_c.cpp.o[0m
+[49.372s] [ 58%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/srv/detail/dds_fastrtps/kill__type_support.cpp.o[0m
+[50.129s] [ 59%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/srv/teleport_absolute__type_support.cpp.o[0m
+[50.669s] [ 60%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turtlesim/srv/teleport_relative__type_support.cpp.o[0m
+[52.722s] [ 61%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/srv/detail/teleport_absolute__type_support_c.cpp.o[0m
+[54.349s] [ 62%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/srv/detail/dds_fastrtps/set_pen__type_support.cpp.o[0m
+[54.622s] [ 63%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/srv/detail/dds_fastrtps/spawn__type_support.cpp.o[0m
+[54.934s] [ 63%] [32m[1mLinking CXX shared library libturtlesim__rosidl_typesupport_cpp.so[0m
+[55.470s] [ 63%] Built target turtlesim__rosidl_typesupport_cpp
+[55.578s] [ 64%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[55.844s] [ 65%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turtlesim/srv/detail/teleport_relative__type_support_c.cpp.o[0m
+[59.346s] [ 66%] [32m[1mLinking CXX shared library libturtlesim__rosidl_typesupport_fastrtps_c.so[0m
+[59.355s] [ 67%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/srv/detail/dds_fastrtps/teleport_absolute__type_support.cpp.o[0m
+[60.122s] [ 67%] Built target turtlesim__rosidl_typesupport_fastrtps_c
+[60.229s] [ 68%] [34m[1mGenerating include/turtlesim/moc_turtle_frame.cpp[0m
+[60.632s] [ 69%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turtlesim/srv/detail/dds_fastrtps/teleport_relative__type_support.cpp.o[0m
+[61.180s] [ 70%] [32mBuilding CXX object CMakeFiles/turtlesim_node.dir/src/turtlesim.cpp.o[0m
+[61.976s] [ 70%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/action/detail/rotate_absolute__type_support.cpp.o[0m
+[65.065s] [ 71%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/msg/detail/color__type_support.cpp.o[0m
+[65.489s] [ 71%] [32m[1mLinking CXX shared library libturtlesim__rosidl_typesupport_fastrtps_cpp.so[0m
+[66.198s] [ 71%] Built target turtlesim__rosidl_typesupport_fastrtps_cpp
+[66.433s] [ 72%] [32mBuilding CXX object CMakeFiles/turtle_teleop_key.dir/tutorials/teleop_turtle_key.cpp.o[0m
+[67.847s] [ 73%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/msg/detail/pose__type_support.cpp.o[0m
+[68.331s] [ 74%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/srv/detail/kill__type_support.cpp.o[0m
+[70.416s] [ 75%] [32mBuilding CXX object CMakeFiles/turtlesim_node.dir/src/turtle.cpp.o[0m
+[72.899s] [ 76%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/srv/detail/set_pen__type_support.cpp.o[0m
+[77.628s] [ 77%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/srv/detail/spawn__type_support.cpp.o[0m
+[82.997s] [ 78%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/srv/detail/teleport_absolute__type_support.cpp.o[0m
+[86.923s] [ 78%] [32mBuilding CXX object CMakeFiles/turtlesim__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turtlesim/srv/detail/teleport_relative__type_support.cpp.o[0m
+[91.127s] [ 79%] [32m[1mLinking CXX shared library libturtlesim__rosidl_typesupport_introspection_cpp.so[0m
+[91.951s] [ 79%] Built target turtlesim__rosidl_typesupport_introspection_cpp
+[105.066s] [ 79%] [32mBuilding CXX object CMakeFiles/draw_square.dir/tutorials/draw_square.cpp.o[0m
+[105.479s] [ 80%] [32mBuilding CXX object CMakeFiles/turtlesim_node.dir/src/turtle_frame.cpp.o[0m
+[106.222s] [ 81%] [32m[1mLinking CXX executable turtle_teleop_key[0m
+[109.517s] [ 81%] Built target turtle_teleop_key
+[109.630s] [ 82%] [32mBuilding CXX object CMakeFiles/turtlesim_node.dir/include/turtlesim/moc_turtle_frame.cpp.o[0m
+[165.335s] [ 83%] [32m[1mLinking CXX executable draw_square[0m
+[167.952s] [ 83%] Built target draw_square
+[175.015s] [ 84%] [32m[1mLinking CXX executable turtlesim_node[0m
+[185.733s] [ 84%] Built target turtlesim_node
+[185.816s] [ 84%] Built target turtlesim
+[185.818s] [ 85%] [32mBuilding CXX object CMakeFiles/mimic.dir/tutorials/mimic.cpp.o[0m
+[185.902s] [ 85%] [34m[1mGenerating Python code for ROS interfaces[0m
+[196.091s] [ 85%] Built target turtlesim__py
+[196.183s] [ 86%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/action/_rotate_absolute_s.c.o[0m
+[196.188s] [ 87%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/msg/_color_s.c.o[0m
+[196.921s] [ 87%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/msg/_pose_s.c.o[0m
+[197.288s] [ 88%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/srv/_kill_s.c.o[0m
+[197.576s] [ 89%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/srv/_set_pen_s.c.o[0m
+[198.016s] [ 90%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/srv/_spawn_s.c.o[0m
+[198.313s] [ 91%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/srv/_teleport_absolute_s.c.o[0m
+[198.757s] [ 92%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_generator_py.dir/rosidl_generator_py/turtlesim/srv/_teleport_relative_s.c.o[0m
+[199.486s] [ 93%] [32m[1mLinking C shared library rosidl_generator_py/turtlesim/libturtlesim__rosidl_generator_py.so[0m
+[199.733s] [ 93%] Built target turtlesim__rosidl_generator_py
+[199.824s] [ 94%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/turtlesim/_turtlesim_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[200.881s] [ 95%] [32m[1mLinking C shared library rosidl_generator_py/turtlesim/turtlesim_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so[0m
+[201.167s] [ 95%] Built target turtlesim__rosidl_typesupport_fastrtps_c__pyext
+[201.265s] [ 96%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/turtlesim/_turtlesim_s.ep.rosidl_typesupport_c.c.o[0m
+[201.270s] [ 97%] [32mBuilding C object CMakeFiles/turtlesim__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/turtlesim/_turtlesim_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[202.421s] [ 98%] [32m[1mLinking C shared library rosidl_generator_py/turtlesim/turtlesim_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so[0m
+[202.436s] [ 99%] [32m[1mLinking C shared library rosidl_generator_py/turtlesim/turtlesim_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so[0m
+[202.770s] [ 99%] Built target turtlesim__rosidl_typesupport_introspection_c__pyext
+[202.771s] [ 99%] Built target turtlesim__rosidl_typesupport_c__pyext
+[220.471s] [100%] [32m[1mLinking CXX executable mimic[0m
+[222.637s] [100%] Built target mimic
+[222.687s] Invoked command in '/home/pi/ros2_ws/build/turtlesim' returned '0': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --build /home/pi/ros2_ws/build/turtlesim -- -j4 -l4
+[223.983s] Invoking command in '/home/pi/ros2_ws/build/turtlesim': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --install /home/pi/ros2_ws/build/turtlesim
+[224.011s] -- Install configuration: ""
+[224.012s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/ament_index/resource_index/rosidl_interfaces/turtlesim
+[224.013s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/action/RotateAbsolute.json
+[224.015s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/msg/Color.json
+[224.016s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/msg/Pose.json
+[224.017s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill.json
+[224.019s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen.json
+[224.020s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn.json
+[224.021s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute.json
+[224.022s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative.json
+[224.023s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim
+[224.024s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg
+[224.024s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail
+[224.025s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__functions.c
+[224.026s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__functions.h
+[224.027s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__functions.h
+[224.028s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__description.c
+[224.030s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__functions.c
+[224.031s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__struct.h
+[224.032s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__type_support.h
+[224.033s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__struct.h
+[224.034s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__description.c
+[224.035s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__type_support.c
+[224.036s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__type_support.h
+[224.037s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__type_support.c
+[224.038s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/pose.h
+[224.039s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/rosidl_generator_c__visibility_control.h
+[224.040s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/color.h
+[224.041s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv
+[224.042s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/teleport_relative.h
+[224.043s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/spawn.h
+[224.043s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail
+[224.044s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__functions.c
+[224.046s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__type_support.c
+[224.047s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__type_support.c
+[224.048s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__description.c
+[224.049s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__type_support.c
+[224.050s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__struct.h
+[224.051s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__description.c
+[224.052s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__functions.c
+[224.053s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__type_support.h
+[224.054s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__struct.h
+[224.055s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__functions.c
+[224.057s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__description.c
+[224.058s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__functions.h
+[224.059s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__type_support.h
+[224.060s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__functions.c
+[224.061s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__functions.h
+[224.062s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__description.c
+[224.064s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__functions.h
+[224.065s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__functions.h
+[224.066s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__struct.h
+[224.067s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__type_support.h
+[224.068s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__struct.h
+[224.069s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__functions.h
+[224.070s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__type_support.h
+[224.071s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__functions.c
+[224.072s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__type_support.h
+[224.073s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__type_support.c
+[224.075s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__struct.h
+[224.076s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__description.c
+[224.077s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__type_support.c
+[224.078s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/set_pen.h
+[224.079s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/teleport_absolute.h
+[224.080s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/kill.h
+[224.080s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action
+[224.081s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail
+[224.082s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__struct.h
+[224.083s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__description.c
+[224.084s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__functions.c
+[224.086s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__type_support.h
+[224.087s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__functions.h
+[224.089s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__type_support.c
+[224.090s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/rotate_absolute.h
+[224.092s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/library_path.sh
+[224.093s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/library_path.dsv
+[224.094s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_generator_c.so
+[224.099s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_generator_c.so" to ""
+[224.100s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim
+[224.100s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg
+[224.101s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail
+[224.101s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__rosidl_typesupport_fastrtps_c.h
+[224.102s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__rosidl_typesupport_fastrtps_c.h
+[224.103s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[224.104s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv
+[224.105s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail
+[224.105s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__rosidl_typesupport_fastrtps_c.h
+[224.106s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__rosidl_typesupport_fastrtps_c.h
+[224.107s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_fastrtps_c.h
+[224.109s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_fastrtps_c.h
+[224.110s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__rosidl_typesupport_fastrtps_c.h
+[224.111s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action
+[224.111s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail
+[224.112s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_fastrtps_c.h
+[224.113s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_fastrtps_c.so
+[224.117s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_fastrtps_c.so" to ""
+[224.117s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim
+[224.118s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg
+[224.118s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail
+[224.119s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__builder.hpp
+[224.119s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__traits.hpp
+[224.120s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__struct.hpp
+[224.121s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__traits.hpp
+[224.122s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__struct.hpp
+[224.123s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__builder.hpp
+[224.124s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/color.hpp
+[224.126s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/pose.hpp
+[224.126s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv
+[224.127s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/teleport_absolute.hpp
+[224.128s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/kill.hpp
+[224.129s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/spawn.hpp
+[224.129s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail
+[224.130s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__traits.hpp
+[224.131s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__traits.hpp
+[224.138s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__builder.hpp
+[224.141s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__builder.hpp
+[224.142s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__builder.hpp
+[224.144s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__struct.hpp
+[224.145s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__traits.hpp
+[224.146s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__struct.hpp
+[224.147s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__builder.hpp
+[224.149s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__traits.hpp
+[224.150s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__struct.hpp
+[224.151s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__traits.hpp
+[224.153s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__struct.hpp
+[224.154s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__builder.hpp
+[224.155s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__struct.hpp
+[224.156s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/set_pen.hpp
+[224.158s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/teleport_relative.hpp
+[224.159s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action
+[224.159s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail
+[224.160s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__struct.hpp
+[224.161s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__traits.hpp
+[224.163s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__builder.hpp
+[224.164s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/rotate_absolute.hpp
+[224.165s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim
+[224.166s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg
+[224.167s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail
+[224.167s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__rosidl_typesupport_fastrtps_cpp.hpp
+[224.168s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__rosidl_typesupport_fastrtps_cpp.hpp
+[224.169s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/dds_fastrtps
+[224.170s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[224.172s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv
+[224.172s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail
+[224.173s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__rosidl_typesupport_fastrtps_cpp.hpp
+[224.174s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__rosidl_typesupport_fastrtps_cpp.hpp
+[224.175s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/dds_fastrtps
+[224.176s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_fastrtps_cpp.hpp
+[224.178s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_fastrtps_cpp.hpp
+[224.179s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__rosidl_typesupport_fastrtps_cpp.hpp
+[224.181s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action
+[224.181s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail
+[224.182s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/dds_fastrtps
+[224.183s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_fastrtps_cpp.hpp
+[224.184s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_fastrtps_cpp.so
+[224.193s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_fastrtps_cpp.so" to ""
+[224.194s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim
+[224.194s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg
+[224.195s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[224.195s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail
+[224.196s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__rosidl_typesupport_introspection_c.h
+[224.197s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__type_support.c
+[224.199s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__type_support.c
+[224.200s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__rosidl_typesupport_introspection_c.h
+[224.202s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv
+[224.202s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail
+[224.203s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__type_support.c
+[224.204s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__type_support.c
+[224.206s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_introspection_c.h
+[224.207s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__type_support.c
+[224.209s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__rosidl_typesupport_introspection_c.h
+[224.211s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__rosidl_typesupport_introspection_c.h
+[224.212s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__rosidl_typesupport_introspection_c.h
+[224.213s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_introspection_c.h
+[224.215s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__type_support.c
+[224.217s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__type_support.c
+[224.218s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action
+[224.219s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail
+[224.219s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_introspection_c.h
+[224.220s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__type_support.c
+[224.223s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_introspection_c.so
+[224.227s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_introspection_c.so" to ""
+[224.229s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_c.so
+[224.232s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_c.so" to ""
+[224.233s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim
+[224.233s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg
+[224.234s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail
+[224.234s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__rosidl_typesupport_introspection_cpp.hpp
+[224.235s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/pose__type_support.cpp
+[224.236s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__rosidl_typesupport_introspection_cpp.hpp
+[224.237s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/msg/detail/color__type_support.cpp
+[224.238s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv
+[224.239s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail
+[224.239s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__type_support.cpp
+[224.240s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__type_support.cpp
+[224.242s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__type_support.cpp
+[224.243s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/kill__rosidl_typesupport_introspection_cpp.hpp
+[224.244s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__type_support.cpp
+[224.246s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__type_support.cpp
+[224.247s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_introspection_cpp.hpp
+[224.249s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_introspection_cpp.hpp
+[224.250s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/set_pen__rosidl_typesupport_introspection_cpp.hpp
+[224.251s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/srv/detail/spawn__rosidl_typesupport_introspection_cpp.hpp
+[224.252s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action
+[224.253s] -- Up-to-date: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail
+[224.253s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_introspection_cpp.hpp
+[224.255s] -- Installing: /home/pi/ros2_ws/install/turtlesim/include/turtlesim/turtlesim/action/detail/rotate_absolute__type_support.cpp
+[224.257s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_introspection_cpp.so
+[224.264s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_introspection_cpp.so" to ""
+[224.265s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_cpp.so
+[224.271s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_cpp.so" to ""
+[224.272s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/pythonpath.sh
+[224.273s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/pythonpath.dsv
+[224.274s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim-1.6.1-py3.10.egg-info
+[224.275s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim-1.6.1-py3.10.egg-info/dependency_links.txt
+[224.276s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim-1.6.1-py3.10.egg-info/SOURCES.txt
+[224.277s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim-1.6.1-py3.10.egg-info/top_level.txt
+[224.278s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim-1.6.1-py3.10.egg-info/PKG-INFO
+[224.279s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim
+[224.280s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[224.282s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[224.284s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg
+[224.285s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/_color.py
+[224.286s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/_pose.py
+[224.287s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/_pose_s.c
+[224.288s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/__init__.py
+[224.289s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/_color_s.c
+[224.290s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv
+[224.291s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_spawn.py
+[224.292s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_set_pen.py
+[224.293s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_spawn_s.c
+[224.295s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_kill_s.c
+[224.296s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_set_pen_s.c
+[224.297s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_teleport_absolute_s.c
+[224.298s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/__init__.py
+[224.299s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_teleport_relative_s.c
+[224.300s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_kill.py
+[224.302s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_teleport_absolute.py
+[224.303s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_teleport_relative.py
+[224.304s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/_turtlesim_s.ep.rosidl_typesupport_introspection_c.c
+[224.306s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/action
+[224.307s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/action/_rotate_absolute_s.c
+[224.309s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/action/__init__.py
+[224.310s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/action/_rotate_absolute.py
+[224.311s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/libturtlesim__rosidl_generator_py.so
+[224.313s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/__init__.py
+[224.314s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[224.316s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/_turtlesim_s.ep.rosidl_typesupport_c.c
+[224.319s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/_turtlesim_s.ep.rosidl_typesupport_fastrtps_c.c
+[224.565s] Listing '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim'...
+[224.566s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/__init__.py'...
+[224.567s] Listing '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/action'...
+[224.568s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/action/__init__.py'...
+[224.570s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/action/_rotate_absolute.py'...
+[224.570s] Listing '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg'...
+[224.571s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/__init__.py'...
+[224.573s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/_color.py'...
+[224.574s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/msg/_pose.py'...
+[224.575s] Listing '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv'...
+[224.576s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/__init__.py'...
+[224.577s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_kill.py'...
+[224.578s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_set_pen.py'...
+[224.579s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_spawn.py'...
+[224.580s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_teleport_absolute.py'...
+[224.580s] Compiling '/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/srv/_teleport_relative.py'...
+[224.594s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[224.597s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so" to ""
+[224.599s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[224.602s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so" to ""
+[224.604s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[224.607s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/python3.10/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so" to ""
+[224.607s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_generator_py.so
+[224.611s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_generator_py.so" to ""
+[224.611s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/action/RotateAbsolute.idl
+[224.612s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/msg/Color.idl
+[224.613s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/msg/Pose.idl
+[224.614s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill.idl
+[224.615s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen.idl
+[224.616s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn.idl
+[224.618s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute.idl
+[224.619s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative.idl
+[224.620s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/action/RotateAbsolute.action
+[224.621s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/msg/Color.msg
+[224.622s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/msg/Pose.msg
+[224.623s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill.srv
+[224.624s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill_Request.msg
+[224.626s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill_Response.msg
+[224.626s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen.srv
+[224.628s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen_Request.msg
+[224.629s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen_Response.msg
+[224.630s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn.srv
+[224.631s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn_Request.msg
+[224.632s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn_Response.msg
+[224.633s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute.srv
+[224.634s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute_Request.msg
+[224.636s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute_Response.msg
+[224.637s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative.srv
+[224.638s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative_Request.msg
+[224.639s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative_Response.msg
+[224.640s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/turtlesim/turtlesim_node
+[224.729s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/turtlesim/turtlesim_node" to ""
+[224.729s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/turtlesim/turtle_teleop_key
+[224.745s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/turtlesim/turtle_teleop_key" to ""
+[224.745s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/turtlesim/draw_square
+[224.783s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/turtlesim/draw_square" to ""
+[224.783s] -- Installing: /home/pi/ros2_ws/install/turtlesim/lib/turtlesim/mimic
+[224.816s] -- Set runtime path of "/home/pi/ros2_ws/install/turtlesim/lib/turtlesim/mimic" to ""
+[224.817s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images
+[224.817s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/foxy.png
+[224.818s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/eloquent.png
+[224.819s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/rolling.png
+[224.820s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/ardent.png
+[224.821s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/bouncy.png
+[224.821s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/crystal.png
+[224.822s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/iron.png
+[224.823s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/humble.png
+[224.824s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/dashing.png
+[224.825s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/images/galactic.png
+[224.826s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/launch
+[224.827s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/launch/multisim.launch.py
+[224.828s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/ament_index/resource_index/package_run_dependencies/turtlesim
+[224.830s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/ament_index/resource_index/parent_prefix_path/turtlesim
+[224.831s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/ament_prefix_path.sh
+[224.832s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/ament_prefix_path.dsv
+[224.834s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/path.sh
+[224.835s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/environment/path.dsv
+[224.836s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/local_setup.bash
+[224.837s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/local_setup.sh
+[224.838s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/local_setup.zsh
+[224.839s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/local_setup.dsv
+[224.840s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/package.dsv
+[224.842s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/ament_index/resource_index/packages/turtlesim
+[224.843s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_generator_cExport.cmake
+[224.845s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_generator_cExport-noconfig.cmake
+[224.846s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_typesupport_fastrtps_cExport.cmake
+[224.848s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[224.849s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_generator_cppExport.cmake
+[224.851s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_typesupport_fastrtps_cppExport.cmake
+[224.852s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[224.853s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cExport.cmake
+[224.855s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[224.856s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cExport.cmake
+[224.858s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cExport-noconfig.cmake
+[224.859s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cppExport.cmake
+[224.861s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[224.862s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cppExport.cmake
+[224.863s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cppExport-noconfig.cmake
+[224.865s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_generator_pyExport.cmake
+[224.866s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/export_turtlesim__rosidl_generator_pyExport-noconfig.cmake
+[224.868s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/rosidl_cmake-extras.cmake
+[224.869s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_dependencies-extras.cmake
+[224.870s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_include_directories-extras.cmake
+[224.871s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_libraries-extras.cmake
+[224.873s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_targets-extras.cmake
+[224.874s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[224.876s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[224.877s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesimConfig.cmake
+[224.878s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesimConfig-version.cmake
+[224.879s] -- Installing: /home/pi/ros2_ws/install/turtlesim/share/turtlesim/package.xml
+[224.887s] Invoked command in '/home/pi/ros2_ws/build/turtlesim' returned '0': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --install /home/pi/ros2_ws/build/turtlesim

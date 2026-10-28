@@ -1,0 +1,26 @@
+[3.302s] Invoking command in '/home/pi/ros2_ws/src/serial_node': PYTHONPATH=/home/pi/ros2_ws/build/serial_node/prefix_override:/home/pi/ros2_ws/install/serial_node/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/serial_node build --build-base /home/pi/ros2_ws/build/serial_node/build install --record /home/pi/ros2_ws/build/serial_node/install.log --single-version-externally-managed
+[4.533s] running egg_info
+[4.536s] writing ../../build/serial_node/serial_node.egg-info/PKG-INFO
+[4.537s] writing dependency_links to ../../build/serial_node/serial_node.egg-info/dependency_links.txt
+[4.538s] writing entry points to ../../build/serial_node/serial_node.egg-info/entry_points.txt
+[4.539s] writing requirements to ../../build/serial_node/serial_node.egg-info/requires.txt
+[4.540s] writing top-level names to ../../build/serial_node/serial_node.egg-info/top_level.txt
+[4.548s] reading manifest file '../../build/serial_node/serial_node.egg-info/SOURCES.txt'
+[4.552s] writing manifest file '../../build/serial_node/serial_node.egg-info/SOURCES.txt'
+[4.552s] running build
+[4.553s] running build_py
+[4.553s] copying serial_node/serial_node_ACM0.py -> /home/pi/ros2_ws/build/serial_node/build/lib/serial_node
+[4.555s] running install
+[4.556s] /usr/lib/python3/dist-packages/setuptools/command/install.py:34: SetuptoolsDeprecationWarning: setup.py install is deprecated. Use build and pip and other standards-based tools.
+[4.556s]   warnings.warn(
+[4.557s] running install_lib
+[4.561s] copying /home/pi/ros2_ws/build/serial_node/build/lib/serial_node/serial_node_ACM0.py -> /home/pi/ros2_ws/install/serial_node/lib/python3.10/site-packages/serial_node
+[4.563s] byte-compiling /home/pi/ros2_ws/install/serial_node/lib/python3.10/site-packages/serial_node/serial_node_ACM0.py to serial_node_ACM0.cpython-310.pyc
+[4.566s] running install_data
+[4.569s] running install_egg_info
+[4.580s] removing '/home/pi/ros2_ws/install/serial_node/lib/python3.10/site-packages/serial_node-0.0.0-py3.10.egg-info' (and everything under it)
+[4.582s] Copying ../../build/serial_node/serial_node.egg-info to /home/pi/ros2_ws/install/serial_node/lib/python3.10/site-packages/serial_node-0.0.0-py3.10.egg-info
+[4.587s] running install_scripts
+[4.666s] Installing serial_node_ACM0 script to /home/pi/ros2_ws/install/serial_node/lib/serial_node
+[4.668s] writing list of installed files to '/home/pi/ros2_ws/build/serial_node/install.log'
+[4.789s] Invoked command in '/home/pi/ros2_ws/src/serial_node' returned '0': PYTHONPATH=/home/pi/ros2_ws/build/serial_node/prefix_override:/home/pi/ros2_ws/install/serial_node/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/serial_node build --build-base /home/pi/ros2_ws/build/serial_node/build install --record /home/pi/ros2_ws/build/serial_node/install.log --single-version-externally-managed

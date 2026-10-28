@@ -1,0 +1,3 @@
+[console_scripts]
+serial_node_ACM0 = serial_node.serial_node_ACM0:main
+
