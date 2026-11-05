@@ -9,10 +9,14 @@ constexpr int pinFeedbackRight = 4;
 constexpr int pinControlLeft = 3;
 constexpr int pinControlRight = 5;
 
-int speedCW = 88;
-int speedCCW = 96;
+int speedTurnRight = 88;
+int speedTurnLeft = 96;
 int speedStop = 94;
 int pos = 0;
+int speedForwardRight = 89;  //forward calibration
+int speedForwardLeft = 96;
+int speedBackwardRight = 98;  // Backward motor calibration
+int speedBackwardLeft = 88;
 
 unsigned long highRight = 0, highLeft = 0;
 unsigned long lowRight = 0, lowLeft = 0;
@@ -58,9 +62,9 @@ void loop(){
       case 'f': 
         servoRight.attach(pinControlRight);
         servoLeft.attach(pinControlLeft);
-          servoRight.write(speedCW);
-          servoLeft.write(speedCCW);
-          delay(250);
+          servoRight.write(speedForwardRight);
+          servoLeft.write(speedForwardLeft);
+          delay(500);
           servoRight.detach();
           servoLeft.detach();
           calculateThetaRight();
@@ -71,8 +75,8 @@ void loop(){
       case 'b': 
         servoRight.attach(pinControlRight);
         servoLeft.attach(pinControlLeft);
-          servoRight.write(speedCCW);
-          servoLeft.write(speedCW);
+          servoRight.write(speedBackwardRight);
+          servoLeft.write(speedBackwardLeft);
           delay(500);
           servoRight.detach();
           servoLeft.detach();
@@ -84,8 +88,8 @@ void loop(){
       case 'r':
         servoRight.attach(pinControlRight);
         servoLeft.attach(pinControlLeft);
-        servoRight.write(speedCW);
-        servoLeft.write(speedCW);
+        servoRight.write(speedTurnRight);
+        servoLeft.write(speedTurnRight);
         delay(300);
         servoRight.detach();
         servoLeft.detach();
@@ -93,8 +97,8 @@ void loop(){
       case 'l':
         servoRight.attach(pinControlRight);
         servoLeft.attach(pinControlLeft);
-        servoRight.write(speedCCW);
-        servoLeft.write(speedCCW);
+        servoRight.write(speedTurnLeft);
+        servoLeft.write(speedTurnLeft);
         delay(300);
         servoRight.detach();
         servoLeft.detach();
