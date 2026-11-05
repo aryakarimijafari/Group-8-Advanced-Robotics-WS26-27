@@ -32,13 +32,19 @@ double totalThetaRight = 0.0,totalThetaLeft = 0.0;
 
 double wheelDiameter = 3.0;
 double wheelPerimeter = 3.14159 * wheelDiameter;
-
 double distanceRight = 0.0, distanceLeft = 0.0;
+int PcontrolRight = 0;
+int PcontrolLeft = 0;
+int lastMovement = 0;
+const double distanceThreshold = 0.1; // cm
 
 void calculateThetaRight();
 void calculateThetaLeft();
 void updateOdometry();
 void printInfos();
+void Pcontroller(int dir);
+void resetMovementTotals();
+void move(double distance, int speedR, int speedL, int dir);
 
 void setup(){
   Serial.begin(9600);
@@ -59,31 +65,11 @@ void loop(){
     keyCommand = Serial.read();
     
     switch(keyCommand){
-      case 'f': 
-        servoRight.attach(pinControlRight);
-        servoLeft.attach(pinControlLeft);
-          servoRight.write(speedForwardRight);
-          servoLeft.write(speedForwardLeft);
-          delay(500);
-          servoRight.detach();
-          servoLeft.detach();
-          calculateThetaRight();
-          calculateThetaLeft();
-          updateOdometry();
-          printInfos();
+      case 'f':
+        move(30.0, speedForwardRight, speedForwardLeft, 1);
         break;
-      case 'b': 
-        servoRight.attach(pinControlRight);
-        servoLeft.attach(pinControlLeft);
-          servoRight.write(speedBackwardRight);
-          servoLeft.write(speedBackwardLeft);
-          delay(500);
-          servoRight.detach();
-          servoLeft.detach();
-          calculateThetaRight();
-          calculateThetaLeft();
-          updateOdometry();
-          printInfos();
+      case 'b':
+        move(30.0, speedBackwardRight, speedBackwardLeft, -1);
         break;
       case 'r':
         servoRight.attach(pinControlRight);
@@ -161,9 +147,84 @@ void updateOdometry() {
   distanceRight = totalThetaRight * wheelPerimeter / 360.0;
   distanceLeft = totalThetaLeft * wheelPerimeter / 360.0;
 
-  // Save current angles for the next measurement
   thetaRightP = thetaRight;
   thetaLeftP = thetaLeft;
+}
+void Pcontroller(int dir) {
+
+  double rightDistance = fabs(distanceRight);
+  double leftDistance = fabs(distanceLeft);
+  double error = rightDistance - leftDistance;
+
+  // Right wheel travels faster
+  if (error > distanceThreshold) {
+    PcontrolRight = 0;
+    if (dir == 1) PcontrolLeft = 1;  // Forward: increase left wheel speed
+    else if (dir == -1) PcontrolLeft = -1;  // Backward: increase left wheel speed
+  }
+
+  // Left wheel travels faster
+  else if (error < -distanceThreshold) {
+    PcontrolLeft = 0;
+    if (dir == 1)    PcontrolRight = -1;  // Forward: increase right wheel speed
+    else if (dir == -1) PcontrolRight = 1;  // Backward: increase right wheel speed
+  }
+
+  else {
+    PcontrolRight = 0;
+    PcontrolLeft = 0;
+  }
+}
+void resetMovementTotals() {
+  totalThetaRight = 0.0;
+  totalThetaLeft = 0.0;
+  distanceRight = 0.0;
+  distanceLeft = 0.0;
+  PcontrolRight = 0;
+  PcontrolLeft = 0;
+}
+
+void move(double distance, int speedR, int speedL, int dir) {
+
+  int absdir = abs(dir);
+
+  resetMovementTotals();
+
+  servoRight.attach(pinControlRight);
+  servoLeft.attach(pinControlLeft);
+
+  servoRight.write(speedR);
+  servoLeft.write(speedL);
+
+  switch (absdir) {
+
+    case 1:  // Forward or backward
+      while ((fabs(distanceRight) < distance) || (fabs(distanceLeft) < distance)) {
+        delay(100);
+        calculateThetaRight();
+        calculateThetaLeft();
+        updateOdometry();
+        Pcontroller(dir);
+        servoRight.write(speedR + PcontrolRight);
+        servoLeft.write(speedL + PcontrolLeft);
+      }
+      break;
+
+    case 2:  
+     //later for turning
+      break;
+
+    default:
+      break;
+  }
+
+  servoRight.write(speedStop);
+  servoLeft.write(speedStop);
+  delay(300);
+  servoRight.detach();
+  servoLeft.detach();
+
+  printInfos();
 }
 
 void printInfos() {
@@ -182,4 +243,8 @@ void printInfos() {
   Serial.print(distanceRight);
   Serial.print(",");
   Serial.println(distanceLeft);
+  Serial.print(",");
+  Serial.print(PcontrolRight);
+  Serial.print(",");
+  Serial.println(PcontrolLeft);
 }
