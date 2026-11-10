@@ -9,14 +9,15 @@ constexpr int pinFeedbackRight = 4;
 constexpr int pinControlLeft = 3;
 constexpr int pinControlRight = 5;
 
-int speedTurnRight = 88;
-int speedTurnLeft = 96;
-int speedStop = 94;
-int pos = 0;
-int speedForwardRight = 89;  //forward calibration
-int speedForwardLeft = 96;
-int speedBackwardRight = 98;  // Backward motor calibration
-int speedBackwardLeft = 88;
+int turnRightServoR    = 1546;  //  not tuned
+int turnRightServoL    = 1550;  // nT
+int turnLeftServoR     = 1455;  // nT
+int turnLeftServoL     = 1458;// nT
+int speedStop = 1513;
+int speedForwardRight = 1455;  //forward
+int speedForwardLeft = 1533;
+int speedBackwardRight = 1555;  // Backward 
+int speedBackwardLeft = 1460;
 
 unsigned long highRight = 0, highLeft = 0;
 unsigned long lowRight = 0, lowLeft = 0;
@@ -66,34 +67,27 @@ void loop(){
     
     switch(keyCommand){
       case 'f':
-        move(30.0, speedForwardRight, speedForwardLeft, 1);
+        move(40.0, speedForwardRight, speedForwardLeft, 1);
         break;
       case 'b':
-        move(30.0, speedBackwardRight, speedBackwardLeft, -1);
+        move(40.0, speedBackwardRight, speedBackwardLeft, -1);
+        break;
+      case 'q': // 200f 200b
+        move(200.0, speedForwardRight, speedForwardLeft, 1);
+        delay(1000);
+        move(200.0, speedBackwardRight, speedBackwardLeft, -1);
         break;
       case 'r':
-        servoRight.attach(pinControlRight);
-        servoLeft.attach(pinControlLeft);
-        servoRight.write(speedTurnRight);
-        servoLeft.write(speedTurnRight);
-        delay(300);
-        servoRight.detach();
-        servoLeft.detach();
-        break;
+        move(90.0, turnRightServoR, turnRightServoL, 2);
+        break;  
       case 'l':
-        servoRight.attach(pinControlRight);
-        servoLeft.attach(pinControlLeft);
-        servoRight.write(speedTurnLeft);
-        servoLeft.write(speedTurnLeft);
-        delay(300);
-        servoRight.detach();
-        servoLeft.detach();
+        move(90.0, turnLeftServoR, turnLeftServoL, -2);
         break;
       case 's': 
         servoRight.attach(pinControlRight);
         servoLeft.attach(pinControlLeft);
-        servoRight.write(speedStop);
-        servoLeft.write(speedStop);
+        servoRight.writeMicroseconds(speedStop);
+        servoLeft.writeMicroseconds(speedStop);
         delay(500);
         servoRight.detach();
         servoLeft.detach();
@@ -193,8 +187,8 @@ void move(double distance, int speedR, int speedL, int dir) {
   servoRight.attach(pinControlRight);
   servoLeft.attach(pinControlLeft);
 
-  servoRight.write(speedR);
-  servoLeft.write(speedL);
+  servoRight.writeMicroseconds(speedR);
+  servoLeft.writeMicroseconds(speedL);
 
   switch (absdir) {
 
@@ -205,8 +199,8 @@ void move(double distance, int speedR, int speedL, int dir) {
         calculateThetaLeft();
         updateOdometry();
         Pcontroller(dir);
-        servoRight.write(speedR + PcontrolRight);
-        servoLeft.write(speedL + PcontrolLeft);
+        servoRight.writeMicroseconds(speedR + PcontrolRight);
+        servoLeft.writeMicroseconds(speedL + PcontrolLeft);
       }
       break;
 
@@ -218,8 +212,8 @@ void move(double distance, int speedR, int speedL, int dir) {
       break;
   }
 
-  servoRight.write(speedStop);
-  servoLeft.write(speedStop);
+  servoRight.writeMicroseconds(speedStop);
+  servoLeft.writeMicroseconds(speedStop);
   delay(300);
   servoRight.detach();
   servoLeft.detach();
