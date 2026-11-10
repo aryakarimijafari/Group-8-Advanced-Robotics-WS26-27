@@ -27,7 +27,7 @@ int turnsRight = 0, turnsLeft = 0;
 double deltaThetaRight = 0.0, deltaThetaLeft = 0.0;
 double totalThetaRight = 0.0, totalThetaLeft = 0.0;
 
-double wheelDiameter = 6.0, wheelBase = 10.0; // cm
+double wheelDiameter = 6.5, wheelBase = 10.0; // cm
 double wheelPerimeter = 3.14159 * wheelDiameter;
 double distanceRight = 0.0, distanceLeft = 0.0;
 
