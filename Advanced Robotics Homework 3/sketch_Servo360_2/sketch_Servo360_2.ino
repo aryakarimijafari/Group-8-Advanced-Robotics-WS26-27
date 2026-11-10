@@ -31,12 +31,15 @@ int turnsRight = 0, turnsLeft = 0;
 double deltaThetaRight = 0.0, deltaThetaLeft = 0.0;
 double totalThetaRight = 0.0,totalThetaLeft = 0.0;
 
-double wheelDiameter = 3.0;
+double wheelDiameter = 6.0;
 double wheelPerimeter = 3.14159 * wheelDiameter;
 double distanceRight = 0.0, distanceLeft = 0.0;
+
+//controller parameters
+const int cor = 7;
+const int Acor = 7;
 int PcontrolRight = 0;
 int PcontrolLeft = 0;
-int lastMovement = 0;
 const double distanceThreshold = 0.1; // cm
 
 void calculateThetaRight();
@@ -119,11 +122,9 @@ void calculateThetaLeft(){
   thetaLeft = (360.0 - 1.0) - ((dutyCycleLeft - 2.9) * 360.0) / ( 97.1 - 2.9 + 1);
 }
 
-
-
 void updateOdometry() {
 
-  // Calculate right wheel angular displacement
+  //  right wheel angular displacement
   deltaThetaRight = thetaRight - thetaRightP;
 
   if (deltaThetaRight > 180) deltaThetaRight -= 360;
@@ -150,19 +151,46 @@ void Pcontroller(int dir) {
   double leftDistance = fabs(distanceLeft);
   double error = rightDistance - leftDistance;
 
-  // Right wheel travels faster
   if (error > distanceThreshold) {
-    PcontrolRight = 0;
-    if (dir == 1) PcontrolLeft = 1;  // Forward: increase left wheel speed
-    else if (dir == -1) PcontrolLeft = -1;  // Backward: increase left wheel speed
-  }
-
-  // Left wheel travels faster
+        switch (dir) {
+            case 1:     // Forward
+                PcontrolRight = Acor;
+                PcontrolLeft = cor;
+                break;
+            case -1:    // Backward
+                PcontrolRight = -Acor;
+                PcontrolLeft = -cor;
+                break;
+            case 2:     // Turn right
+                PcontrolRight = 0;
+                PcontrolLeft = -cor;
+                break;
+            case -2:    // Turn left
+                PcontrolRight = 0;
+                PcontrolLeft = cor;
+                break;
+        }
+    }
   else if (error < -distanceThreshold) {
-    PcontrolLeft = 0;
-    if (dir == 1)    PcontrolRight = -1;  // Forward: increase right wheel speed
-    else if (dir == -1) PcontrolRight = 1;  // Backward: increase right wheel speed
-  }
+        switch (dir) {
+            case 1:     // Forward
+                PcontrolRight = -cor;
+                PcontrolLeft = -Acor;
+                break;
+            case -1:    // Backward
+                PcontrolRight = cor;
+                PcontrolLeft = Acor;
+                break;
+            case 2:     // Turn right
+                PcontrolRight = -cor;
+                PcontrolLeft = 0;
+                break;
+            case -2:    // Turn left
+                PcontrolRight = cor;
+                PcontrolLeft = 0;
+                break;
+        }
+    }
 
   else {
     PcontrolRight = 0;
@@ -176,22 +204,18 @@ void resetMovementTotals() {
   distanceLeft = 0.0;
   PcontrolRight = 0;
   PcontrolLeft = 0;
+  error = 0.0;
 }
 
 void move(double distance, int speedR, int speedL, int dir) {
 
   int absdir = abs(dir);
-
   resetMovementTotals();
-
   servoRight.attach(pinControlRight);
   servoLeft.attach(pinControlLeft);
-
   servoRight.writeMicroseconds(speedR);
   servoLeft.writeMicroseconds(speedL);
-
   switch (absdir) {
-
     case 1:  // Forward or backward
       while ((fabs(distanceRight) < distance) || (fabs(distanceLeft) < distance)) {
         delay(100);
@@ -201,12 +225,17 @@ void move(double distance, int speedR, int speedL, int dir) {
         Pcontroller(dir);
         servoRight.writeMicroseconds(speedR + PcontrolRight);
         servoLeft.writeMicroseconds(speedL + PcontrolLeft);
-      }
-      break;
-
+      } break;
     case 2:  
-     //later for turning
-      break;
+     while ((fabs(totalThetaRight) < distance) || (fabs(totalThetaLeft) < distance)) {
+        delay(50);
+        calculateThetaRight();
+        calculateThetaLeft();
+        updateOdometry();
+        Pcontroller(dir);
+        servoRight.writeMicroseconds(speedR + PcontrolRight);
+        servoLeft.writeMicroseconds(speedL + PcontrolLeft);
+      } break;
 
     default:
       break;
@@ -217,7 +246,6 @@ void move(double distance, int speedR, int speedL, int dir) {
   delay(300);
   servoRight.detach();
   servoLeft.detach();
-
   printInfos();
 }
 
