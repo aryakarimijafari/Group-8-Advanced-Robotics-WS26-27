@@ -36,6 +36,7 @@ const int cor = 7, Acor = 6;
 int PcontrolRight = 0, PcontrolLeft = 0;
 const double distanceThreshold = 0.1; // cm
 const double rightTurnFactor = 0.91, leftTurnFactor = 0.91;
+double error =0.0;
 
 void calculateThetaRight();
 void calculateThetaLeft();
@@ -91,16 +92,14 @@ void loop(){
         } 
         break;
       case 'p':
-        for (int i = 0; i < 2; i++) {
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnRightServoR, turnRightServoL, 2);
+          move(56.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2);
           move(40.0, speedForwardRight, speedForwardLeft, 1);
           move(135.0, turnLeftServoR, turnLeftServoL, -2);
-          move(57.0, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnLeftServoR, turnLeftServoL, -2);
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnLeftServoR, turnLeftServoL, -2);
-          move(57.0, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnLeftServoR, turnLeftServoL, -2);
-        }
+          move(56.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnRightServoR, turnRightServoL, 2);
         break;
       case 's': 
         servoRight.attach(pinControlRight);
