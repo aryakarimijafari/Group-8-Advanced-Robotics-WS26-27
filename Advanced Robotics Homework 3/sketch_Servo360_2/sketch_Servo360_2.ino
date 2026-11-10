@@ -45,10 +45,10 @@ const double distanceThreshold = 0.1; // cm
 void calculateThetaRight();
 void calculateThetaLeft();
 void updateOdometry();
-void printInfos();
 void Pcontroller(int dir);
 void resetMovementTotals();
 void move(double distance, int speedR, int speedL, int dir);
+void printInfos();
 
 void setup(){
   Serial.begin(9600);
@@ -59,9 +59,6 @@ void setup(){
 
   thetaRightP = thetaRight;
   thetaLeftP = thetaLeft;
-
-  turnsRight = 0;
-  turnsLeft = 0;
   } 
 
 void loop(){
@@ -85,6 +82,30 @@ void loop(){
         break;  
       case 'l':
         move(90.0, turnLeftServoR, turnLeftServoL, -2);
+        break;
+      case 't':
+        for (int i = 0; i < 2; i++) {
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(90.0, turnLeftServoR, turnLeftServoL, -2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(90.0, turnLeftServoR, turnLeftServoL, -2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(90.0, turnLeftServoR, turnLeftServoL, -2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(90.0, turnLeftServoR, turnLeftServoL, -2);
+        } 
+        break;
+      case 'p':
+        for (int i = 0; i < 2; i++) {
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2);
+          move(57.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2);
+          move(57.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2);
+        }
         break;
       case 's': 
         servoRight.attach(pinControlRight);
@@ -126,13 +147,11 @@ void updateOdometry() {
 
   //  right wheel angular displacement
   deltaThetaRight = thetaRight - thetaRightP;
-
   if (deltaThetaRight > 180) deltaThetaRight -= 360;
   else if (deltaThetaRight < -180) deltaThetaRight += 360;
 
   // Calculate left wheel angular displacement
   deltaThetaLeft = thetaLeft - thetaLeftP;
-
   if (deltaThetaLeft > 180)  deltaThetaLeft -= 360;
   else if (deltaThetaLeft < -180)  deltaThetaLeft += 360;
 
