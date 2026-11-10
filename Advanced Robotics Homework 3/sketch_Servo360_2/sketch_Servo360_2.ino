@@ -9,15 +9,11 @@ constexpr int pinFeedbackRight = 4;
 constexpr int pinControlLeft = 3;
 constexpr int pinControlRight = 5;
 
-int turnRightServoR    = 1546;  //  not tuned
-int turnRightServoL    = 1550;  // nT
-int turnLeftServoR     = 1455;  // nT
-int turnLeftServoL     = 1458;// nT
+int turnRightServoR = 1550, turnRightServoL = 1546;  // nT
+int turnLeftServoR = 1455, turnLeftServoL = 1459;// nT
 int speedStop = 1513;
-int speedForwardRight = 1455;  //forward
-int speedForwardLeft = 1533;
-int speedBackwardRight = 1555;  // Backward 
-int speedBackwardLeft = 1460;
+int speedForwardRight = 1455, speedForwardLeft = 1533;
+int speedBackwardRight = 1555, speedBackwardLeft = 1460;
 
 unsigned long highRight = 0, highLeft = 0;
 unsigned long lowRight = 0, lowLeft = 0;
@@ -29,18 +25,17 @@ double thetaRight = 0.0, thetaLeft = 0.0;
 double thetaRightP = 0.0, thetaLeftP = 0.0;
 int turnsRight = 0, turnsLeft = 0;
 double deltaThetaRight = 0.0, deltaThetaLeft = 0.0;
-double totalThetaRight = 0.0,totalThetaLeft = 0.0;
+double totalThetaRight = 0.0, totalThetaLeft = 0.0;
 
-double wheelDiameter = 6.0;
+double wheelDiameter = 6.0, wheelBase = 10.0; // cm
 double wheelPerimeter = 3.14159 * wheelDiameter;
 double distanceRight = 0.0, distanceLeft = 0.0;
 
 //controller parameters
-const int cor = 7;
-const int Acor = 7;
-int PcontrolRight = 0;
-int PcontrolLeft = 0;
+const int cor = 7, Acor = 6;
+int PcontrolRight = 0, PcontrolLeft = 0;
 const double distanceThreshold = 0.1; // cm
+const double rightTurnFactor = 0.91, leftTurnFactor = 0.91;
 
 void calculateThetaRight();
 void calculateThetaLeft();
@@ -172,48 +167,39 @@ void Pcontroller(int dir) {
 
   if (error > distanceThreshold) {
         switch (dir) {
-            case 1:     // Forward
-                PcontrolRight = Acor;
-                PcontrolLeft = cor;
+            case 1:     
+                PcontrolRight = cor, PcontrolLeft = cor;
                 break;
-            case -1:    // Backward
-                PcontrolRight = -Acor;
-                PcontrolLeft = -cor;
+            case -1:    
+                PcontrolRight = -cor, PcontrolLeft = -cor;
                 break;
-            case 2:     // Turn right
-                PcontrolRight = 0;
-                PcontrolLeft = -cor;
+            case 2:     
+                PcontrolRight = -Acor, PcontrolLeft = Acor;
                 break;
-            case -2:    // Turn left
-                PcontrolRight = 0;
-                PcontrolLeft = cor;
+            case -2:    
+                PcontrolRight = Acor, PcontrolLeft = -Acor;
                 break;
         }
     }
   else if (error < -distanceThreshold) {
         switch (dir) {
-            case 1:     // Forward
-                PcontrolRight = -cor;
-                PcontrolLeft = -Acor;
+            case 1:     
+                PcontrolRight = -cor, PcontrolLeft = -cor;
                 break;
-            case -1:    // Backward
-                PcontrolRight = cor;
-                PcontrolLeft = Acor;
+            case -1:    
+                PcontrolRight = cor, PcontrolLeft = cor;
                 break;
-            case 2:     // Turn right
-                PcontrolRight = -cor;
-                PcontrolLeft = 0;
+            case 2:     
+                PcontrolRight = Acor, PcontrolLeft = -Acor;
                 break;
-            case -2:    // Turn left
-                PcontrolRight = cor;
-                PcontrolLeft = 0;
+            case -2:    
+                PcontrolRight = -Acor, PcontrolLeft = Acor;
                 break;
         }
     }
 
   else {
-    PcontrolRight = 0;
-    PcontrolLeft = 0;
+    PcontrolRight = 0, PcontrolLeft = 0;
   }
 }
 void resetMovementTotals() {
@@ -245,8 +231,11 @@ void move(double distance, int speedR, int speedL, int dir) {
         servoRight.writeMicroseconds(speedR + PcontrolRight);
         servoLeft.writeMicroseconds(speedL + PcontrolLeft);
       } break;
-    case 2:  
-     while ((fabs(totalThetaRight) < distance) || (fabs(totalThetaLeft) < distance)) {
+    case 2:  {
+      double requiredWheelAngle = distance * (wheelBase / wheelDiameter);
+      requiredWheelAngle *= (dir == 2) ? rightTurnFactor : leftTurnFactor;
+
+      while ((fabs(totalThetaRight) < requiredWheelAngle) || (fabs(totalThetaLeft) < requiredWheelAngle)) {
         delay(50);
         calculateThetaRight();
         calculateThetaLeft();
@@ -255,11 +244,11 @@ void move(double distance, int speedR, int speedL, int dir) {
         servoRight.writeMicroseconds(speedR + PcontrolRight);
         servoLeft.writeMicroseconds(speedL + PcontrolLeft);
       } break;
-
+    }
     default:
       break;
   }
-
+  
   servoRight.writeMicroseconds(speedStop);
   servoLeft.writeMicroseconds(speedStop);
   delay(300);
@@ -284,8 +273,8 @@ void printInfos() {
   Serial.print(distanceRight);
   Serial.print(",");
   Serial.println(distanceLeft);
-  Serial.print(",");
-  Serial.print(PcontrolRight);
-  Serial.print(",");
-  Serial.println(PcontrolLeft);
+  // Serial.print(",");
+  // Serial.print(PcontrolRight);
+  // Serial.print(",");
+  // Serial.println(PcontrolLeft);
 }
