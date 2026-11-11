@@ -35,16 +35,16 @@ double distanceRight = 0.0, distanceLeft = 0.0;
 const int cor = 7;  // forward/backward correction
 const int Acor = 6;  // angular correction
 int PcontrolRight = 0, PcontrolLeft = 0;
-const double distanceThreshold = 0.1; // cm
+const double distanceThreshold = 0.1; // cm/degree
+const double angularThreshold = 0.1;
 //const double rightTurnFactor =1, leftTurnFactor = 1; //0.984,0.989 //0.984,0.983
-double error =0.0;
 
 void calculateThetaRight();
 void calculateThetaLeft();
 void updateOdometry();
 void Pcontroller(int dir);
 void resetMovementTotals();
-void move(double distance, int speedR, int speedL, int dir);
+void move(double distance, int speedR, int speedL, int dir, bool controller);
 void printInfos();
 
 void setup(){
@@ -170,11 +170,9 @@ void updateOdometry() {
 }
 void Pcontroller(int dir) {
   
-  double rightDistance = fabs(distanceRight);
-  double leftDistance = fabs(distanceLeft);
-  double error = rightDistance - leftDistance;
-
-  if (error > distanceThreshold) {   // Right wheel is ahead of left wheel
+  double error = (abs(dir)==1) ? fabs(distanceRight) - fabs(distanceLeft) : fabs(totalThetaRight) - fabs(totalThetaLeft);
+  double Threshold = (abs(dir)==1) ? distanceThreshold : angularThreshold;
+  if (error > Threshold) {   // Right wheel is ahead of left wheel
         switch (dir) {
             case 1:     
                 PcontrolRight = cor, PcontrolLeft = cor;
@@ -190,7 +188,7 @@ void Pcontroller(int dir) {
                 break;
         }
     }
-  else if (error < -distanceThreshold) { // Left wheel is ahead of right wheel
+  else if (error < -Threshold) { // Left wheel is ahead of right wheel
         switch (dir) {
             case 1:     
                 PcontrolRight = -cor, PcontrolLeft = -cor;
@@ -218,7 +216,6 @@ void resetMovementTotals() {
   distanceLeft = 0.0;
   PcontrolRight = 0;
   PcontrolLeft = 0;
-  error = 0.0;
 }
 
 void move(double distance, int speedR, int speedL, int dir, bool controller) {
@@ -272,6 +269,9 @@ void move(double distance, int speedR, int speedL, int dir, bool controller) {
   servoRight.writeMicroseconds(speedStop);
   servoLeft.writeMicroseconds(speedStop);
   delay(300);
+  calculateThetaRight();
+  calculateThetaLeft();
+  updateOdometry();
   servoRight.detach();
   servoLeft.detach();
   printInfos();
