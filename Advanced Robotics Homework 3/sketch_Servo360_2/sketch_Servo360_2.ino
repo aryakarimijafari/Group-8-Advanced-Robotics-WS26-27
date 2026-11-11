@@ -64,51 +64,51 @@ void loop(){
     
     switch(keyCommand){
       case 'f':      //forward 40cm without controller
-        move(40.0, speedForwardRight, speedForwardLeft, 0);
+        move(40.0, speedForwardRight, speedForwardLeft, 1, false);
         break;
       case 'b': //backward 40cm without controller
-        move(40.0, speedBackwardRight, speedBackwardLeft, 0);
+        move(40.0, speedBackwardRight, speedBackwardLeft, -1, false);
         break;
       case 'q': // 200f 200b
-        move(200.0, speedForwardRight, speedForwardLeft, 1);
+        move(200.0, speedForwardRight, speedForwardLeft, 1, true);
         delay(1000);
-        move(200.0, speedBackwardRight, speedBackwardLeft, -1);
+        move(200.0, speedBackwardRight, speedBackwardLeft, -1, true);
         break;
       case 'r':  //turn right 90 degrees without controller
-        move(90.0, turnRightServoR, turnRightServoL, 0);
+        move(90.0, turnRightServoR, turnRightServoL, 2, false);
         break;  
       case 'l':   //turn left 90 degrees without controller
-        move(90.0, turnLeftServoR, turnLeftServoL, 0);
+        move(90.0, turnLeftServoR, turnLeftServoL, -2, false);
         break;
       case 't':  //move in a square
           for (int i = 0; i < 4; i++) {
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(90.0, turnLeftServoR, turnLeftServoL,  -2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1, true);
+          move(90.0, turnLeftServoR, turnLeftServoL,  -2, true);
         }
         break;
       // case 'p':  //move diagonally in a square
-      //     move(40.0, speedForwardRight, speedForwardLeft, 1);
-      //     move(135.0, turnRightServoR, turnRightServoL, 2);
-      //     move(57.5, speedForwardRight, speedForwardLeft, 1);
-      //     move(135.0, turnLeftServoR, turnLeftServoL, -2);
-      //     move(40.0, speedForwardRight, speedForwardLeft, 1);
-      //     move(135.0, turnLeftServoR, turnLeftServoL, -2);
-      //     move(57.5, speedForwardRight, speedForwardLeft, 1);
-      //     move(135.0, turnRightServoR, turnRightServoL, 2);
+      //     move(40.0, speedForwardRight, speedForwardLeft, 1, true);
+      //     move(135.0, turnRightServoR, turnRightServoL, 2, true);
+      //     move(57.5, speedForwardRight, speedForwardLeft, 1, true);
+      //     move(135.0, turnLeftServoR, turnLeftServoL, -2, true);
+      //     move(40.0, speedForwardRight, speedForwardLeft, 1, true);
+      //     move(135.0, turnLeftServoR, turnLeftServoL, -2, true);
+      //     move(57.5, speedForwardRight, speedForwardLeft, 1, true);
+      //     move(135.0, turnRightServoR, turnRightServoL, 2, true);
       //   break;
       case 'e': // diagonally but another position
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnLeftServoR, turnLeftServoL, -2);
-          move(57.5, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnRightServoR, turnRightServoL, 2);
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnRightServoR, turnRightServoL, 2);
-          move(57.5, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnLeftServoR, turnLeftServoL, -2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1, true);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2, true);
+          move(57.5, speedForwardRight, speedForwardLeft, 1, true);
+          move(135.0, turnRightServoR, turnRightServoL, 2, true);
+          move(40.0, speedForwardRight, speedForwardLeft, 1, true);
+          move(135.0, turnRightServoR, turnRightServoL, 2, true);
+          move(57.5, speedForwardRight, speedForwardLeft, 1, true);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2, true);
           delay(1000);
           for (int i = 0; i < 4; i++) {
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(90.0, turnLeftServoR, turnLeftServoL,  -2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1, true);
+          move(90.0, turnLeftServoR, turnLeftServoL,  -2, true);
         }
         break;
       case 's': //stop
@@ -221,7 +221,7 @@ void resetMovementTotals() {
   error = 0.0;
 }
 
-void move(double distance, int speedR, int speedL, int dir) {
+void move(double distance, int speedR, int speedL, int dir, bool controller) {
 
   int absdir = abs(dir);
   resetMovementTotals();
@@ -230,15 +230,6 @@ void move(double distance, int speedR, int speedL, int dir) {
   servoRight.writeMicroseconds(speedR);
   servoLeft.writeMicroseconds(speedL);
   switch (absdir) {
-    case 0:
-      while ((fabs(distanceRight) < distance) || (fabs(distanceLeft) < distance)) {
-        delay(100);
-        calculateThetaRight();
-        calculateThetaLeft();
-        updateOdometry();
-        servoRight.writeMicroseconds(speedR );
-        servoLeft.writeMicroseconds(speedL );
-      } break;
 
     case 1:  // Forward or backward
       while ((fabs(distanceRight) < distance) || (fabs(distanceLeft) < distance)) {
@@ -246,7 +237,12 @@ void move(double distance, int speedR, int speedL, int dir) {
         calculateThetaRight();
         calculateThetaLeft();
         updateOdometry();
-        Pcontroller(dir);
+        if (controller){
+          Pcontroller(dir);
+        } else {
+          PcontrolRight=0;
+          PcontrolLeft=0;
+        }
         servoRight.writeMicroseconds(speedR + PcontrolRight);
         servoLeft.writeMicroseconds(speedL + PcontrolLeft);
       } break;
@@ -259,7 +255,12 @@ void move(double distance, int speedR, int speedL, int dir) {
         calculateThetaRight();
         calculateThetaLeft();
         updateOdometry();
-        Pcontroller(dir);
+        if (controller){
+          Pcontroller(dir);
+        } else {
+          PcontrolRight=0;
+          PcontrolLeft=0;
+        }
         servoRight.writeMicroseconds(speedR + PcontrolRight);
         servoLeft.writeMicroseconds(speedL + PcontrolLeft);
       } break;
