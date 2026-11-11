@@ -63,43 +63,39 @@ void loop(){
     keyCommand = Serial.read();
     
     switch(keyCommand){
-      case 'f':      //forward 40cm
-        move(40.0, speedForwardRight, speedForwardLeft, 1);
+      case 'f':      //forward 40cm without controller
+        move(40.0, speedForwardRight, speedForwardLeft, 0);
         break;
-      case 'b': //backward 40cm
-        move(40.0, speedBackwardRight, speedBackwardLeft, -1);
+      case 'b': //backward 40cm without controller
+        move(40.0, speedBackwardRight, speedBackwardLeft, 0);
         break;
       case 'q': // 200f 200b
         move(200.0, speedForwardRight, speedForwardLeft, 1);
         delay(1000);
         move(200.0, speedBackwardRight, speedBackwardLeft, -1);
         break;
-      case 'r':  //turn right 90 degrees
-        move(90.0, turnRightServoR, turnRightServoL, 2);
+      case 'r':  //turn right 90 degrees without controller
+        move(90.0, turnRightServoR, turnRightServoL, 0);
         break;  
-      case 'l':   //turn left 90 degrees
-        move(90.0, turnLeftServoR, turnLeftServoL, -2);
+      case 'l':   //turn left 90 degrees without controller
+        move(90.0, turnLeftServoR, turnLeftServoL, 0);
         break;
       case 't':  //move in a square
+          for (int i = 0; i < 4; i++) {
           move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(90.0, turnLeftServoR, turnLeftServoL, -2);
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(90.0, turnLeftServoR, turnLeftServoL, -2);
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(90.0, turnLeftServoR, turnLeftServoL, -2);
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(90.0, turnLeftServoR, turnLeftServoL, -2); 
+          move(90.0, turnLeftServoR, turnLeftServoL,  -2);
+        }
         break;
-      case 'p':  //move diagonally in a square
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnRightServoR, turnRightServoL, 2);
-          move(57.5, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnLeftServoR, turnLeftServoL, -2);
-          move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnLeftServoR, turnLeftServoL, -2);
-          move(57.5, speedForwardRight, speedForwardLeft, 1);
-          move(135.0, turnRightServoR, turnRightServoL, 2);
-        break;
+      // case 'p':  //move diagonally in a square
+      //     move(40.0, speedForwardRight, speedForwardLeft, 1);
+      //     move(135.0, turnRightServoR, turnRightServoL, 2);
+      //     move(57.5, speedForwardRight, speedForwardLeft, 1);
+      //     move(135.0, turnLeftServoR, turnLeftServoL, -2);
+      //     move(40.0, speedForwardRight, speedForwardLeft, 1);
+      //     move(135.0, turnLeftServoR, turnLeftServoL, -2);
+      //     move(57.5, speedForwardRight, speedForwardLeft, 1);
+      //     move(135.0, turnRightServoR, turnRightServoL, 2);
+      //   break;
       case 'e': // diagonally but another position
           move(40.0, speedForwardRight, speedForwardLeft, 1);
           move(135.0, turnLeftServoR, turnLeftServoL, -2);
@@ -109,6 +105,11 @@ void loop(){
           move(135.0, turnRightServoR, turnRightServoL, 2);
           move(57.5, speedForwardRight, speedForwardLeft, 1);
           move(135.0, turnLeftServoR, turnLeftServoL, -2);
+          delay(1000);
+          for (int i = 0; i < 4; i++) {
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(90.0, turnLeftServoR, turnLeftServoL,  -2);
+        }
         break;
       case 's': //stop
         servoRight.attach(pinControlRight);
@@ -168,7 +169,7 @@ void updateOdometry() {
   thetaLeftP = thetaLeft;
 }
 void Pcontroller(int dir) {
-
+  
   double rightDistance = fabs(distanceRight);
   double leftDistance = fabs(distanceLeft);
   double error = rightDistance - leftDistance;
@@ -229,6 +230,16 @@ void move(double distance, int speedR, int speedL, int dir) {
   servoRight.writeMicroseconds(speedR);
   servoLeft.writeMicroseconds(speedL);
   switch (absdir) {
+    case 0:
+      while ((fabs(distanceRight) < distance) || (fabs(distanceLeft) < distance)) {
+        delay(100);
+        calculateThetaRight();
+        calculateThetaLeft();
+        updateOdometry();
+        servoRight.writeMicroseconds(speedR );
+        servoLeft.writeMicroseconds(speedL );
+      } break;
+
     case 1:  // Forward or backward
       while ((fabs(distanceRight) < distance) || (fabs(distanceLeft) < distance)) {
         delay(100);
