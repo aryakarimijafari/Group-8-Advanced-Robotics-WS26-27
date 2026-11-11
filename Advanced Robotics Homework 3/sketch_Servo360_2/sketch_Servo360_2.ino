@@ -27,15 +27,16 @@ int turnsRight = 0, turnsLeft = 0;
 double deltaThetaRight = 0.0, deltaThetaLeft = 0.0;
 double totalThetaRight = 0.0, totalThetaLeft = 0.0;
 
-double wheelDiameter = 6.5, wheelBase = 10.0; // cm
+double wheelDiameter = 6.6, wheelBase = 10.25; // cm
 double wheelPerimeter = 3.14159 * wheelDiameter;
 double distanceRight = 0.0, distanceLeft = 0.0;
 
 //controller parameters
-const int cor = 7, Acor = 6;
+const int cor = 7;  // forward/backward correction
+const int Acor = 6;  // angular correction
 int PcontrolRight = 0, PcontrolLeft = 0;
 const double distanceThreshold = 0.1; // cm
-const double rightTurnFactor = 0.91, leftTurnFactor = 0.91;
+//const double rightTurnFactor =1, leftTurnFactor = 1; //0.984,0.989 //0.984,0.983
 double error =0.0;
 
 void calculateThetaRight();
@@ -62,10 +63,10 @@ void loop(){
     keyCommand = Serial.read();
     
     switch(keyCommand){
-      case 'f':
+      case 'f':      //forward 40cm
         move(40.0, speedForwardRight, speedForwardLeft, 1);
         break;
-      case 'b':
+      case 'b': //backward 40cm
         move(40.0, speedBackwardRight, speedBackwardLeft, -1);
         break;
       case 'q': // 200f 200b
@@ -73,14 +74,13 @@ void loop(){
         delay(1000);
         move(200.0, speedBackwardRight, speedBackwardLeft, -1);
         break;
-      case 'r':
+      case 'r':  //turn right 90 degrees
         move(90.0, turnRightServoR, turnRightServoL, 2);
         break;  
-      case 'l':
+      case 'l':   //turn left 90 degrees
         move(90.0, turnLeftServoR, turnLeftServoL, -2);
         break;
-      case 't':
-        for (int i = 0; i < 2; i++) {
+      case 't':  //move in a square
           move(40.0, speedForwardRight, speedForwardLeft, 1);
           move(90.0, turnLeftServoR, turnLeftServoL, -2);
           move(40.0, speedForwardRight, speedForwardLeft, 1);
@@ -88,20 +88,29 @@ void loop(){
           move(40.0, speedForwardRight, speedForwardLeft, 1);
           move(90.0, turnLeftServoR, turnLeftServoL, -2);
           move(40.0, speedForwardRight, speedForwardLeft, 1);
-          move(90.0, turnLeftServoR, turnLeftServoL, -2);
-        } 
+          move(90.0, turnLeftServoR, turnLeftServoL, -2); 
         break;
-      case 'p':
+      case 'p':  //move diagonally in a square
           move(40.0, speedForwardRight, speedForwardLeft, 1);
           move(135.0, turnRightServoR, turnRightServoL, 2);
-          move(56.0, speedForwardRight, speedForwardLeft, 1);
+          move(57.5, speedForwardRight, speedForwardLeft, 1);
           move(135.0, turnLeftServoR, turnLeftServoL, -2);
           move(40.0, speedForwardRight, speedForwardLeft, 1);
           move(135.0, turnLeftServoR, turnLeftServoL, -2);
-          move(56.0, speedForwardRight, speedForwardLeft, 1);
+          move(57.5, speedForwardRight, speedForwardLeft, 1);
           move(135.0, turnRightServoR, turnRightServoL, 2);
         break;
-      case 's': 
+      case 'e': // diagonally but another position
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2);
+          move(57.5, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnRightServoR, turnRightServoL, 2);
+          move(40.0, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnRightServoR, turnRightServoL, 2);
+          move(57.5, speedForwardRight, speedForwardLeft, 1);
+          move(135.0, turnLeftServoR, turnLeftServoL, -2);
+        break;
+      case 's': //stop
         servoRight.attach(pinControlRight);
         servoLeft.attach(pinControlLeft);
         servoRight.writeMicroseconds(speedStop);
@@ -164,7 +173,7 @@ void Pcontroller(int dir) {
   double leftDistance = fabs(distanceLeft);
   double error = rightDistance - leftDistance;
 
-  if (error > distanceThreshold) {
+  if (error > distanceThreshold) {   // Right wheel is ahead of left wheel
         switch (dir) {
             case 1:     
                 PcontrolRight = cor, PcontrolLeft = cor;
@@ -180,7 +189,7 @@ void Pcontroller(int dir) {
                 break;
         }
     }
-  else if (error < -distanceThreshold) {
+  else if (error < -distanceThreshold) { // Left wheel is ahead of right wheel
         switch (dir) {
             case 1:     
                 PcontrolRight = -cor, PcontrolLeft = -cor;
@@ -232,7 +241,7 @@ void move(double distance, int speedR, int speedL, int dir) {
       } break;
     case 2:  {
       double requiredWheelAngle = distance * (wheelBase / wheelDiameter);
-      requiredWheelAngle *= (dir == 2) ? rightTurnFactor : leftTurnFactor;
+    //  requiredWheelAngle *= (dir == 2) ? rightTurnFactor : leftTurnFactor;
 
       while ((fabs(totalThetaRight) < requiredWheelAngle) || (fabs(totalThetaLeft) < requiredWheelAngle)) {
         delay(50);
