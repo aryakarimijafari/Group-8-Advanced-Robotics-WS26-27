@@ -1,6 +1,0 @@
-Invoking command in '/home/pi/ros2_ws/build/cpp_pubsub': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake /home/pi/ros2_ws/src/cpp_pubsub -DCMAKE_INSTALL_PREFIX=/home/pi/ros2_ws/install/cpp_pubsub
-Invoked command in '/home/pi/ros2_ws/build/cpp_pubsub' returned '0': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake /home/pi/ros2_ws/src/cpp_pubsub -DCMAKE_INSTALL_PREFIX=/home/pi/ros2_ws/install/cpp_pubsub
-Invoking command in '/home/pi/ros2_ws/build/cpp_pubsub': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --build /home/pi/ros2_ws/build/cpp_pubsub -- -j4 -l4
-Invoked command in '/home/pi/ros2_ws/build/cpp_pubsub' returned '0': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --build /home/pi/ros2_ws/build/cpp_pubsub -- -j4 -l4
-Invoking command in '/home/pi/ros2_ws/build/cpp_pubsub': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --install /home/pi/ros2_ws/build/cpp_pubsub
-Invoked command in '/home/pi/ros2_ws/build/cpp_pubsub' returned '0': CMAKE_PREFIX_PATH=/opt/ros/iron /usr/bin/cmake --install /home/pi/ros2_ws/build/cpp_pubsub
