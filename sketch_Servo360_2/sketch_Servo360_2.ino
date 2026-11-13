@@ -12,8 +12,8 @@ constexpr int pinControlRight = 5;
 int turnRightServoR = 1550, turnRightServoL = 1546;  // nT
 int turnLeftServoR = 1455, turnLeftServoL = 1459;// nT
 int speedStop = 1513;
-int speedForwardRight = 1455, speedForwardLeft = 1533;
-int speedBackwardRight = 1555, speedBackwardLeft = 1460;
+int speedForwardRight = 1445, speedForwardLeft = 1545;
+int speedBackwardRight = 1551, speedBackwardLeft = 1445;
 
 unsigned long highRight = 0, highLeft = 0;
 unsigned long lowRight = 0, lowLeft = 0;
@@ -35,7 +35,7 @@ double distanceRight = 0.0, distanceLeft = 0.0;
 const int cor = 7;  // forward/backward correction
 const int Acor = 6;  // angular correction
 int PcontrolRight = 0, PcontrolLeft = 0;
-const double distanceThreshold = 0.1; // cm/degree
+const double distanceThreshold = 0.15; // cm/degree
 const double angularThreshold = 0.1;
 //const double rightTurnFactor =1, leftTurnFactor = 1; //0.984,0.989 //0.984,0.983
 
@@ -99,11 +99,11 @@ void loop(){
       case 'e': // diagonally but another position
           move(40.0, speedForwardRight, speedForwardLeft, 1, true);
           move(135.0, turnLeftServoR, turnLeftServoL, -2, true);
-          move(57.5, speedForwardRight, speedForwardLeft, 1, true);
+          move(56.5, speedForwardRight, speedForwardLeft, 1, true);
           move(135.0, turnRightServoR, turnRightServoL, 2, true);
           move(40.0, speedForwardRight, speedForwardLeft, 1, true);
           move(135.0, turnRightServoR, turnRightServoL, 2, true);
-          move(57.5, speedForwardRight, speedForwardLeft, 1, true);
+          move(56.5, speedForwardRight, speedForwardLeft, 1, true);
           move(135.0, turnLeftServoR, turnLeftServoL, -2, true);
           delay(1000);
           for (int i = 0; i < 4; i++) {
