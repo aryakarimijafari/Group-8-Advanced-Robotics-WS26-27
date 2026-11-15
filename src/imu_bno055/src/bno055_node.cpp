@@ -50,6 +50,26 @@ private:
         sensor_->readGyro(g);
         sensor_->readMag(m);
         sensor_->readCalibration(sys, gyr, acc, mag);
+        // Upside-down mounting:
+        float w = q[0];
+        float x = q[1];
+        float y = q[2];
+        float z = q[3];
+
+        q[0] = -x;
+        q[1] =  w;
+        q[2] =  z;
+        q[3] = -y;
+
+        // Transform accelerometer, gyroscope and magnetometer
+        a[1] = -a[1];
+        a[2] = -a[2];
+
+        g[1] = -g[1];
+        g[2] = -g[2];
+
+        m[1] = -m[1];
+        m[2] = -m[2];
 
 	quaternionToEuler(q, yaw, pitch, roll);
 	std_msgs::msg::String ypr_msg;
@@ -59,6 +79,8 @@ private:
 	ypr_pub_->publish(ypr_msg);
 	
         auto imu = sensor_msgs::msg::Imu();
+        imu.header.stamp = now;
+        imu.header.frame_id = "imu_link";
         imu.orientation.w = q[0];
         imu.orientation.x = q[1];
         imu.orientation.y = q[2];
