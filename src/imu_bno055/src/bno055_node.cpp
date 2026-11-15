@@ -79,7 +79,7 @@ private:
 	ypr_pub_->publish(ypr_msg);
 	
         auto imu = sensor_msgs::msg::Imu();
-        imu.header.stamp = now;
+        imu.header.stamp = this->now();
         imu.header.frame_id = "imu_link";
         imu.orientation.w = q[0];
         imu.orientation.x = q[1];
