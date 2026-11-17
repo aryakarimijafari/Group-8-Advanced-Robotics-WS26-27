@@ -86,9 +86,11 @@ private:
         imu.orientation.y = q[2];
         imu.orientation.z = q[3];
 
-        imu.angular_velocity.x = g[0];
-        imu.angular_velocity.y = g[1];
-        imu.angular_velocity.z = g[2];
+        constexpr double DEG_TO_RAD = 3.141592653589793 / 180.0;
+
+        imu.angular_velocity.x = g[0] * DEG_TO_RAD;
+        imu.angular_velocity.y = g[1] * DEG_TO_RAD;
+        imu.angular_velocity.z = g[2] * DEG_TO_RAD;
 
         imu.linear_acceleration.x = a[0];
         imu.linear_acceleration.y = a[1];
