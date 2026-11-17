@@ -18,7 +18,7 @@ class Point3D:
         return Point3D(x, y, z)
 
     def project(self, win_width, win_height, fov, viewer_distance):
-        factor = fov / (viewer_distance + self.z)
+        factor = fov / (viewer_distance - self.z)
         x = self.x * factor + win_width / 2
         y = -self.y * factor + win_height / 2
         return Point3D(x, y, self.z)
@@ -36,6 +36,7 @@ class QuaternionVisualizer(Node):
             10)
 
         pygame.init()
+        self.font = pygame.font.SysFont(None, 24)
         self.screen = pygame.display.set_mode((win_width, win_height))
         pygame.display.set_caption("Quaternion-based IMU Visualization")
 
@@ -43,19 +44,24 @@ class QuaternionVisualizer(Node):
 
         # Cube vertices
         self.vertices = [
-            Point3D(-1, -0.2, 1),
-            Point3D(1, -0.2, 1),
-            Point3D(1, -0.2, -1),
-            Point3D(-1, -0.2, -1),
-            Point3D(-1, 0.2, 1),
-            Point3D(1, 0.2, 1),
-            Point3D(1, 0.2, -1),
-            Point3D(-1, 0.2, -1)
+            Point3D(-1, -0.5, -0.2),
+            Point3D(1, -0.5, -0.2),
+            Point3D(1, 0.5, -0.2),
+            Point3D(-1, 0.5, -0.2),
+            Point3D(-1, -0.5, 0.2),
+            Point3D(1,-0.5, 0.2),
+            Point3D(1, 0.5, 0.2),
+            Point3D(-1, 0.5, 0.2)
         ]
 
-        self.faces = [(0,1,2,3),(1,5,6,2),(5,4,7,6),(4,0,3,7),(0,4,5,1),(3,2,6,7)]
-        self.colors = [(0,0,255),(0,255,0),(0,0,255),(0,255,0),(255,255,0),(255,255,0)]
-
+        self.faces = [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+        self.colors = [(255,255,0),(255,255,0),(0,255,0),(0,0,255),(0,255,0),(0,0,255)]
+        camera = np.array([6.0, 0.0, 8.0])
+        camera /= np.linalg.norm(camera)
+        right = np.cross([0.0, 0.0, 1.0], camera)
+        right /= np.linalg.norm(right)
+        up = np.cross(camera, right)
+        self.view_matrix = np.vstack((right, up, camera))
     def listener_callback(self, msg):
         self.q = [
             msg.orientation.w,
@@ -90,10 +96,11 @@ class QuaternionVisualizer(Node):
             t = []
             for v in self.vertices:
                 rotated = v.transform(R)
-                projected = rotated.project(
+                viewed = rotated.transform(self.view_matrix)
+                projected = viewed.project(
                     self.screen.get_width(),
                     self.screen.get_height(),
-                    256,
+                    500,
                     4
                 )
                 t.append(projected)
@@ -104,14 +111,29 @@ class QuaternionVisualizer(Node):
                 z = (t[f[0]].z + t[f[1]].z + t[f[2]].z + t[f[3]].z) / 4
                 avg_z.append([i, z])
 
-            for face_index, _ in sorted(avg_z, key=lambda x: x[1], reverse=True):
+            for face_index, _ in sorted(avg_z, key=lambda x: x[1], reverse=False):
                 f = self.faces[face_index]
                 pointlist = [(t[f[0]].x, t[f[0]].y),
                              (t[f[1]].x, t[f[1]].y),
                              (t[f[2]].x, t[f[2]].y),
                              (t[f[3]].x, t[f[3]].y)]
                 pygame.draw.polygon(self.screen, self.colors[face_index], pointlist)
+                labels = {
+                "FRONT": (1,2,5,6),
+                "BACK": (0,3,4,7),
+                "LEFT": (2,3,6,7),
+                "RIGHT": (0,1,4,5)
+            }
 
+            for name, indices in labels.items():
+                x = sum(t[i].x for i in indices) / 4
+                y = sum(t[i].y for i in indices) / 4
+                z = sum(t[i].z for i in indices) / 4
+                if z < 0:
+                   continue
+                label = self.font.render(name, True, (255,255,255))
+                rect = label.get_rect(center=(int(x),int(y)))
+                self.screen.blit(label, rect)
             pygame.display.flip()
 
 def main(args=None):
