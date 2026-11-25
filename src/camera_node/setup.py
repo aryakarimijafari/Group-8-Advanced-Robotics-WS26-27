@@ -20,6 +20,9 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'camera_publisher = camera_node.camera_publisher:main',
+            'image_subscriber = camera_node.image_subscriber:main',
+            'colorHSV_subscriber = camera_node.colorHSV_subscriber:main',
         ],
     },
 )
