@@ -119,11 +119,11 @@ def main(args=None):
     snode = QuaternionVisualizer()
 
     try:
-        node.run()
+        snode.run()
     except KeyboardInterrupt:
         pass
     finally:
-        node.destroy_node()
+        snode.destroy_node()
         rclpy.shutdown()
         pygame.quit()
         
