@@ -24,6 +24,7 @@ setup(
             'image_subscriber = camera_node.image_subscriber:main',
             'colorHSV_subscriber = camera_node.colorHSV_subscriber:main',
             'lane_detection = camera_node.lane_detection:main',
+            'rectangle_detection = camera_node.rectangle_detection:main',
         ],
     },
 )
