@@ -12,6 +12,8 @@ class CameraPublisher(Node):
       self.timer = self.create_timer(timer_period, self.timer_callback)
       self.br = CvBridge()
       self.cap = cv2.VideoCapture(0)
+      self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+      self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
       if not self.cap.isOpened():
          self.get_logger().error('Could not open videostream')
          exit(1)
