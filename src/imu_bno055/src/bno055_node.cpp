@@ -5,6 +5,7 @@
 #include "std_msgs/msg/string.hpp"
 #include "imu_bno055/bno055.hpp"
 #include <yaml-cpp/yaml.h>
+#include <cmath>
 
 class BNO055Node : public rclcpp::Node {
 public:
@@ -32,7 +33,7 @@ public:
 	} else {
     		RCLCPP_WARN(get_logger(), "Could not load offsets YAML, starting uncalibrated");
 	}
-        sensor_->setMode(0x0C);
+        sensor_->setMode(0x08);
 
         timer_ = create_wall_timer(
             std::chrono::milliseconds(20),

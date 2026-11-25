@@ -66,8 +66,6 @@ class SerialNodeACM0(Node):
             10
         )
 
-        self.last_imu_send_time = 0.0
-        self.imu_send_interval = 0.05
 
         self.timer = self.create_timer(
             0.01,
@@ -78,7 +76,7 @@ class SerialNodeACM0(Node):
             f'Logging odometry to {self.csv_filename}'
         )
         self.get_logger().info(
-            'IMU forwarding enabled at 20 Hz'
+            'IMU forwarding enabled at 50 Hz'
         )
 
     def command_callback(self, msg):
@@ -90,48 +88,23 @@ class SerialNodeACM0(Node):
             self.get_logger().error(str(error))
 
     def imu_callback(self, msg):
-        now = time.monotonic()
-
-        if now - self.last_imu_send_time < self.imu_send_interval:
-            return
-
         q = msg.orientation
 
-        # Quaternion to yaw (degrees)
-        siny_cosp = 2.0 * (
-            q.w * q.z + q.x * q.y
-        )
+        siny_cosp = 2.0 * (q.w * q.z + q.x * q.y)
+        cosy_cosp = 1.0 - 2.0 * (q.y * q.y + q.z * q.z)
 
-        cosy_cosp = 1.0 - 2.0 * (
-            q.y * q.y + q.z * q.z
-        )
-
-        yaw = math.degrees(
-            math.atan2(siny_cosp, cosy_cosp)
-        )
-
-        # Gyroscope Z: rad/s to deg/s
-        gyro_z = math.degrees(
-            msg.angular_velocity.z
-        )
+        yaw = math.degrees(math.atan2(siny_cosp, cosy_cosp))
+        gyro_z = math.degrees(msg.angular_velocity.z)
 
         if not math.isfinite(yaw) or not math.isfinite(gyro_z):
             return
 
-        # Arduino packet: I,yaw,gyroZ
         packet = f'I,{yaw:.2f},{gyro_z:.2f}\n'
 
         try:
-            self.serial_port.write(
-                packet.encode('ascii')
-            )
-            self.last_imu_send_time = now
-           # self.get_logger().info(f'IMU sent to Arduino: {packet.strip()}')
-
+            self.serial_port.write(packet.encode('ascii'))
         except serial.SerialException as error:
-            self.get_logger().error(
-                f'IMU serial error: {error}'
-            )
+            self.get_logger().error(f'IMU serial error: {error}')
 
     def read_serial_data(self):
         try:
@@ -141,7 +114,6 @@ class SerialNodeACM0(Node):
 
             if not incoming:
                 return
-
             self.serial_buffer += incoming
 
             while b'\n' in self.serial_buffer:
