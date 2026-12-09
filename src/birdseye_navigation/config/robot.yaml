@@ -1,0 +1,70 @@
+robot:
+  wheel_diameter_m: 0.066
+  wheel_base_m: 0.1025
+  encoder_sign_left: 1
+  encoder_sign_right: -1
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+  fps: 10
+  max_age_s: 0.25
+  calibration_file: ~/birdseye_calibration.npz
+birdseye:
+  x_min_m: 0.155
+  x_max_m: 0.8
+  y_min_m: -0.5
+  y_max_m: 0.5
+  pixels_per_metre: 350
+track:
+  lane_width_m: 0.27
+  lane_width_min_m: 0.25
+  lane_width_max_m: 0.3
+  tape_width_m: 0.02
+neural_network:
+  model_path: models/lane_model_phone.onnx
+  input_width: 256
+  input_height: 256
+  probability_threshold: 0.5
+  cpu_threads: 3
+imu:
+  topic: /imu/data
+  frequency_hz: 50
+  max_age_s: 0.15
+navigation:
+  update_interval_s: 0.02
+  path_step_m: 0.025
+  max_turn_rate_deg_s: 60.0
+  pair_confidence: 0.6
+  single_confidence: 0.55
+  preview_only: false
+  steering_gain: 2.8
+  straight_speed_mps: 0.3
+  single_lane_speed_mps: 0.15
+  curve_speed_mps: 0.2
+  sharp_turn_speed_mps: 0.05
+  memory_speed_mps: 0.12
+  straight_lookahead_m: 0.6
+  curve_lookahead_m: 0.6
+  sharp_lookahead_m: 0.5
+  sharp_bend_deg: 55.0
+  sharp_heading_deg: 35.0
+  sharp_curvature: 3.0
+  curve_bend_deg: 10.0
+  curve_probability: 0.75
+  frame_age_s: 0.4
+  feedback_timeout_s: 0.35
+  command_gap_s: 0.3
+  camera_loss_s: 0.65
+memory:
+  lifetime_s: 12.0
+  maximum_distance_m: 0.6
+  recovery_time_s: 10.5
+  recovery_distance_m: 0.25
+  map_path: maps/learned_track.npz
+  use_persistent_map: false
+mission:
+  directions:
+  - CW
+  - CCW
+  laps_per_direction: 1
