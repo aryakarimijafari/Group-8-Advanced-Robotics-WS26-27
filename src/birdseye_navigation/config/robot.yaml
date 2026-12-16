@@ -3,11 +3,16 @@ robot:
   wheel_base_m: 0.1025
   encoder_sign_left: 1
   encoder_sign_right: -1
+<<<<<<< HEAD
+=======
+
+>>>>>>> Racetrack-Laboratory
 camera:
   device_id: 0
   width: 640
   height: 480
   fps: 10
+<<<<<<< HEAD
   max_age_s: 0.25
   calibration_file: ~/birdseye_calibration.npz
 birdseye:
@@ -22,11 +27,30 @@ track:
   lane_width_max_m: 0.3
   tape_width_m: 0.02
 neural_network:
+=======
+  calibration_file: ~/birdseye_calibration.npz
+
+birdseye:                      # ground area shown in the bird's-eye mask
+  x_min_m: 0.05
+  x_max_m: 0.55
+  y_min_m: -0.46
+  y_max_m: 0.46
+  pixels_per_metre: 350
+
+track:
+  lane_width_m: 0.27           # between the inner tape edges
+  lane_width_min_m: 0.25
+  lane_width_max_m: 0.32
+  tape_width_m: 0.02
+
+neural_network:                # only used with segmentation_mode:=neural
+>>>>>>> Racetrack-Laboratory
   model_path: models/lane_model_phone.onnx
   input_width: 256
   input_height: 256
   probability_threshold: 0.5
   cpu_threads: 3
+<<<<<<< HEAD
 imu:
   topic: /imu/data
   frequency_hz: 50
@@ -68,3 +92,43 @@ mission:
   - CW
   - CCW
   laps_per_direction: 1
+=======
+
+navigation:
+  speed_mode: default          # default or fast (launch argument speed_mode:=fast)
+  update_interval_s: 0.02      # control loop period
+  path_step_m: 0.025           # lane tracing step
+  tracking_distance_m: 0.18    # distance over which an off-centre error is removed
+  omega_accel_rad_s2: 8.0      # turn-rate change limit
+  frame_age_s: 1          # oldest camera frame a command may be based on
+  feedback_timeout_s: 0.35     # encoder feedback timeout
+  camera_loss_s: 0.65          # no camera image received for this long -> stop
+  preview_only: false          # true: compute and show, never drive
+  auto_camera_correction: false # correct a camera tilted since calibration
+
+speed_profiles:
+  default:
+    straight_speed_mps: 0.2   # both tapes measured
+    single_lane_speed_mps: 0.15  # one tape measured
+    memory_speed_mps: 0.16    # driving the stored route (lane out of view)
+    min_speed_mps: 0.065        # lowest speed in a curve
+    lateral_accel_mps2: 0.12   # curve speed: v = sqrt(a * radius)
+    accel_mps2: 0.4
+    brake_mps2: 0.5            # planned braking before a curve
+    max_turn_rate_deg_s: 75.0
+    max_wheel_speed_mps: 0.24  # outer wheel limit in curves (measured .264/.305)
+  fast:
+    straight_speed_mps: 0.26
+    single_lane_speed_mps: 0.24
+    memory_speed_mps: 0.16
+    min_speed_mps: 0.08
+    lateral_accel_mps2: 0.25
+    accel_mps2: 0.7
+    brake_mps2: 0.8
+    max_turn_rate_deg_s: 120.0
+    max_wheel_speed_mps: 0.26
+
+memory:
+  maximum_distance_m: 0.8      # a stored route point expires after this much travel
+  recovery_distance_m: 0.25    # driving the stored route without a new detection
+>>>>>>> Racetrack-Laboratory

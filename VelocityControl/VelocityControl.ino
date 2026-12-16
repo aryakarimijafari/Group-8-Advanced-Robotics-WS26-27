@@ -4,6 +4,11 @@
 #include <string.h>
 #include "wheel_velocity.h"
 
+<<<<<<< HEAD
+=======
+void runCalibration();
+
+>>>>>>> Racetrack-Laboratory
 Servo servoRight;
 Servo servoLeft;
 
@@ -21,15 +26,27 @@ double thetaRight = 0.0, thetaLeft = 0.0;
 double thetaRightP = 0.0, thetaLeftP = 0.0;
 double deltaThetaRight = 0.0, deltaThetaLeft = 0.0;
 double odomThetaRight = 0.0, odomThetaLeft = 0.0;
+<<<<<<< HEAD
 // Geometry supplied by robot.yaml in each direct motion packet
+=======
+// Geometry supplied by navigation_params.yaml in each direct motion packet
+>>>>>>> Racetrack-Laboratory
 double wheelDiameter = 0.0;
 double wheelBase = 0.0;
 int encoderSignLeft = 0, encoderSignRight = 0;
 double linearVelocity = 0.0, angularVelocity = 0.0;
 
 // Wheel velocity calibration
+<<<<<<< HEAD
 const wheel_velocity::Profile profileL = {{.000237,.054088,.118105,.190434,.264464},120.0,3.0,1.5};
 const wheel_velocity::Profile profileR = {{.051652,.066522,.161720,.233164,.305338},120.0,3.0,1.5};
+=======
+// {points, demands, measured m/s, cap us, kp, ki}
+// Calibrated 2026-12-16 with 'k' (wheels in the air). Both servos saturate at
+// about 225 us (left .487, right .514 m/s); the cap is 225 us for both wheels.
+const wheel_velocity::Profile profileL = {12,{50,100,150,200,250,300,350,400,500,600,700,800},{0.001220,0.046824,0.079347,0.118727,0.150944,0.185875,0.219678,0.252763,0.320748,0.374020,0.438452,0.487151},225.0,3.0,1.5};
+const wheel_velocity::Profile profileR = {12,{50,100,150,200,250,300,350,400,500,600,700,800},{0.042594,0.079685,0.111262,0.159798,0.192465,0.230092,0.266375,0.297340,0.369807,0.420599,0.500635,0.513808},225.0,3.0,1.5};
+>>>>>>> Racetrack-Laboratory
 const bool profileHardwareVerified = true;
 
 wheel_velocity::PI_C velocityPIL,velocityPIR;
@@ -41,16 +58,29 @@ unsigned long reverseL = 0,reverseR = 0;
 
 int pwmR = 1505,pwmL = 1505;
 
+<<<<<<< HEAD
 
 
 bool encoderValid = false;
 bool encoderReady = false;
+=======
+bool encoderValid = false;
+bool encoderReady = false;
+unsigned long lastEncoderMicros = 0;   // wheel speeds use microsecond timing (1 ms jitter = 5 % at 20 ms)
+int encoderFailures = 0;               // consecutive failed reads; one glitch must not stop the wheels
+const int ENCODER_FAILURES_HOLD = 3;   // hold after 60 ms without a valid read (timeout stops at 100 ms)
+bool velocityTrace = false;            // 'v' toggles #VT lines every 20 ms (target and measured wheel speeds)
+>>>>>>> Racetrack-Laboratory
 bool visionValid = false;
 bool running = false;
 
 int visionMode = 0;
 
+<<<<<<< HEAD
 // Lane recovery
+=======
+// Lane recovery (safety envelope; navigation_params.yaml recovery limits must not exceed these)
+>>>>>>> Racetrack-Laboratory
 unsigned long recoveryStart = 0;
 const unsigned long recoveryTimeout = 11000;
 const double recoveryDistanceCm = 25.0;
@@ -63,15 +93,37 @@ unsigned long lastMotionTime = 0;
 unsigned long sampleT = 0;
 unsigned long printT = 0;
 unsigned long odomPrintT = 0;
+<<<<<<< HEAD
+=======
+bool printVelocityNext = true;
+>>>>>>> Racetrack-Laboratory
 
 double lastMotionThetaR = 0.0, lastMotionThetaL = 0.0;
 
 // Timeout settings
 const unsigned long ENCODER_TIMEOUT_US = 3000;
+<<<<<<< HEAD
+=======
+// FIX: bounded feedback acquisition. The old loop allowed up to 8 retries and
+// 12 ms per wheel (24+ ms per sample) on a disconnected or noisy feedback line,
+// which overran the 20 ms sample period. Feedback 360 PWM period is ~1.1 ms, so
+// a healthy read finishes in ~3.3 ms; give up on a wheel after this budget.
+const unsigned long FEEDBACK_BUDGET_US = 4500;
+const int FEEDBACK_ATTEMPTS = 3;
+>>>>>>> Racetrack-Laboratory
 const unsigned long encoderTimeout = 100;
 const unsigned long visionHoldTimeout = 500;
 const unsigned long visionStopTimeout = 1200;
 
+<<<<<<< HEAD
+=======
+// Physical slip guard on wheel-target changes (m/s^2). Kept above every
+// accel_down_mps2 / accel_up_mps2 in navigation_params.yaml so that the
+// navigation node, not the firmware, owns the speed profile.
+// FIX: was 0.30 m/s^2, which silently halved the YAML braking rate (0.60).
+const double wheelAccelEnvelope = 1.0;
+
+>>>>>>> Racetrack-Laboratory
 // Serial communication
 char packetBuffer[112];
 byte packetIndex = 0;
@@ -173,7 +225,11 @@ bool recoveryReady(){
          travelCm(recoveryRight,recoveryLeft)<recoveryDistanceCm;
 }
 
+<<<<<<< HEAD
 // Shared encoder acquisition
+=======
+// Shared encoder acquisition (time-bounded)
+>>>>>>> Racetrack-Laboratory
 bool readFeedback(int pin,
                   unsigned long &high,
                   unsigned long &low,
@@ -182,7 +238,11 @@ bool readFeedback(int pin,
 
   unsigned long start = micros();
 
+<<<<<<< HEAD
   for(int i=0;i<8;i++){
+=======
+  for(int i=0;i<FEEDBACK_ATTEMPTS;i++){
+>>>>>>> Racetrack-Laboratory
     high = pulseIn(pin,HIGH,ENCODER_TIMEOUT_US);
     low = pulseIn(pin,LOW,ENCODER_TIMEOUT_US);
     cycle = high+low;
@@ -196,7 +256,11 @@ bool readFeedback(int pin,
       return true;
     }
 
+<<<<<<< HEAD
     if(micros()-start>=12000) break;
+=======
+    if(micros()-start>=FEEDBACK_BUDGET_US) break;
+>>>>>>> Racetrack-Laboratory
   }
 
   return false;
@@ -289,13 +353,26 @@ double sampleEncoders(){
     thetaRight = oldRight;
     thetaLeft = oldLeft;
 
+<<<<<<< HEAD
     if(running) holdPosition();
+=======
+    // FIX: a single bad read used to stop both servos and clear the wheel
+    // controllers (a jerk). Keep the last command; hold only if it persists.
+    if(running && ++encoderFailures>=ENCODER_FAILURES_HOLD) holdPosition();
+>>>>>>> Racetrack-Laboratory
 
     reportEncoderFailure(rightOK,leftOK);
     return 0.0;
   }
+<<<<<<< HEAD
 
   unsigned long now = millis();
+=======
+  encoderFailures = 0;
+
+  unsigned long now = millis();
+  unsigned long nowUs = micros();
+>>>>>>> Racetrack-Laboratory
 
   if(lastEncoderTime!=0 &&
      now-lastEncoderTime>=encoderTimeout){
@@ -314,11 +391,19 @@ double sampleEncoders(){
 
     encoderReady = false;
     lastEncoderTime = now;
+<<<<<<< HEAD
+=======
+    lastEncoderMicros = nowUs;
+>>>>>>> Racetrack-Laboratory
 
     return 0.0;
   }
 
+<<<<<<< HEAD
   double dt = (now-lastEncoderTime)/1000.0;
+=======
+  double dt = (nowUs-lastEncoderMicros)/1000000.0;
+>>>>>>> Racetrack-Laboratory
 
   if(dt<=0.0) return 0.0;
 
@@ -336,6 +421,10 @@ double sampleEncoders(){
   }
   encoderReady = true;
   lastEncoderTime = now;
+<<<<<<< HEAD
+=======
+  lastEncoderMicros = nowUs;
+>>>>>>> Racetrack-Laboratory
   return dt;
 }
 
@@ -553,6 +642,22 @@ void readSerial(){
       return;
     }
 
+<<<<<<< HEAD
+=======
+    // Wheel speed calibration (STOPPED only)
+    if(packetIndex==0 && !packetOverflow && c=='k'){
+      runCalibration();
+      continue;
+    }
+
+    // Velocity trace on/off (diagnostics only)
+    if(packetIndex==0 && !packetOverflow && c=='v'){
+      velocityTrace = !velocityTrace;
+      Serial.println(velocityTrace ? "#VT_ON" : "#VT_OFF");
+      continue;
+    }
+
+>>>>>>> Racetrack-Laboratory
     // Start command
     if(packetIndex==0 && !packetOverflow &&
        (c=='a' || c=='b')){
@@ -646,7 +751,13 @@ bool wheelFault(double target,double measured,
 void move(double dt){
   double v = linearVelocity;
   double omega = angularVelocity*PI/180.0;
+<<<<<<< HEAD
   double rateLimit = 1.8*v/wheelBase;
+=======
+  // FIX: kinematic bound at which the inner wheel reaches exactly 0 m/s.
+  // Navigation applies its own YAML max_omega_deg_s / inner_wheel_margin below this.
+  double rateLimit = 2.0*v/wheelBase;
+>>>>>>> Racetrack-Laboratory
   omega = constrain(omega,-rateLimit,rateLimit);
 
   double capL = profileL.cap;
@@ -662,20 +773,31 @@ void move(double dt){
     return;
   }
 
+<<<<<<< HEAD
   // Acceleration limiting
+=======
+  // Acceleration limiting (physical slip envelope)
+>>>>>>> Racetrack-Laboratory
   double change = max(
     fabs(vl-targetL),
     fabs(vr-targetR)
   );
 
   double fraction = change>0 ?
+<<<<<<< HEAD
                     min(1.0,.30*dt/change) : 1.0;
+=======
+                    min(1.0,wheelAccelEnvelope*dt/change) : 1.0;
+>>>>>>> Racetrack-Laboratory
 
   targetL += fraction*(vl-targetL);
   targetR += fraction*(vr-targetR);
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> Racetrack-Laboratory
   if(wheelFault(targetL,velocityL,stallL,reverseL) ||
      wheelFault(targetR,velocityR,stallR,reverseR)){
 
@@ -727,6 +849,102 @@ void move(double dt){
   servoLeft.writeMicroseconds(pwmL);
 }
 
+<<<<<<< HEAD
+=======
+// Wheel speed calibration ('k', robot STOPPED, wheels off the ground).
+// Drives both wheels at 16 efforts up to a 400 us servo signal,
+// 1 s to settle and 1 s to measure each (about 32 s). Prints one #CAL line per
+// effort and at the end the two profile lines to paste into this sketch.
+// Any 's' received aborts and stops the wheels.
+const int CAL_POINTS = 16;
+const int CAL_DEMANDS[CAL_POINTS] = {50,100,150,200,250,300,350,400,500,600,700,800,950,1100,1250,1460};
+
+void printProfile(const char* name,const double* speed){
+  // The table must not decrease (measurement noise near the top); the cap is set
+  // to the highest effort that still made the wheel clearly faster (saturation).
+  double s[CAL_POINTS];
+  int top = 0;
+  for(int i=0;i<CAL_POINTS;i++){
+    s[i] = i ? fmax(speed[i],s[i-1]) : speed[i];
+    if(i && s[i]-s[top]>=.004) top = i;
+  }
+  if(top<4) top = 4;
+  Serial.print("const wheel_velocity::Profile ");
+  Serial.print(name);
+  Serial.print(" = {");
+  Serial.print(top+1);
+  Serial.print(",{");
+  for(int i=0;i<=top;i++){ if(i) Serial.print(","); Serial.print(CAL_DEMANDS[i]); }
+  Serial.print("},{");
+  for(int i=0;i<=top;i++){ if(i) Serial.print(","); Serial.print(s[i],6); }
+  Serial.print("},");
+  Serial.print(wheel_velocity::offsetForDemand(CAL_DEMANDS[top]));
+  Serial.println(".0,3.0,1.5};");
+}
+
+void runCalibration(){
+  if(running){
+    Serial.println("#CAL_REJECT,running");
+    return;
+  }
+  const double diameter = wheelDiameter>0.0 ? wheelDiameter : 0.066;
+  const double mPerDeg = PI*diameter/360.0;
+  double speedL[CAL_POINTS], speedR[CAL_POINTS];
+  bool anyFailed = false;
+  Serial.println("#CAL_START");
+  for(int i=0;i<CAL_POINTS;i++){
+    int demand = CAL_DEMANDS[i];
+    int offset = wheel_velocity::offsetForDemand(demand);
+    servoLeft.writeMicroseconds(speedStop+offset);
+    servoRight.writeMicroseconds(speedStop-offset);
+    double startL=0,startR=0;
+    bool measuring=false, failed=false;
+    unsigned long begin = millis(), last = 0;
+    while(millis()-begin<2000){
+      while(Serial.available()){
+        if(Serial.read()=='s'){
+          holdPosition();
+          lastEncoderTime = 0;
+          Serial.println("#CAL_ABORT");
+          return;
+        }
+      }
+      if(millis()-last>=20){
+        last = millis();
+        if(!calculateThetaRight() || !calculateThetaLeft()){
+          failed = true;
+          continue;
+        }
+        updateOdometry();
+        if(!measuring && millis()-begin>=1000){
+          measuring = true;
+          startL = odomThetaLeft;
+          startR = odomThetaRight;
+        }
+      }
+    }
+    speedL[i] = fabs(odomThetaLeft-startL)*mPerDeg;
+    speedR[i] = fabs(odomThetaRight-startR)*mPerDeg;
+    anyFailed = anyFailed || failed;
+    Serial.print("#CAL,");
+    Serial.print(demand);
+    Serial.print(",");
+    Serial.print(offset);
+    Serial.print(",");
+    Serial.print(speedL[i],4);
+    Serial.print(",");
+    Serial.print(speedR[i],4);
+    Serial.println(failed ? ",ENC_FAIL" : "");
+  }
+  holdPosition();
+  lastEncoderTime = 0;            // restart encoder timing cleanly after the blocking run
+  if(anyFailed) Serial.println("#CAL_WARNING,encoder read failures - repeat the calibration");
+  printProfile("profileL",speedL);
+  printProfile("profileR",speedR);
+  Serial.println("#CAL_DONE");
+}
+
+>>>>>>> Racetrack-Laboratory
 void printEncoder(){
   Serial.print("#ENC,");
   Serial.print(lastEncoderTime);
@@ -743,7 +961,14 @@ void printEncoder(){
   );
 }
 
+<<<<<<< HEAD
 void printInfos(){
+=======
+// FIX: diagnostics split into two lines printed 500 ms apart. The old single
+// block (~150 bytes) overflowed the 64-byte AVR TX buffer and blocked the
+// control loop for ~13 ms once per second.
+void printVelocityInfo(){
+>>>>>>> Racetrack-Laboratory
   Serial.print("#VEL,");
   Serial.print(targetL,4);
   Serial.print(",");
@@ -756,7 +981,13 @@ void printInfos(){
   Serial.print(pwmL);
   Serial.print(",");
   Serial.println(pwmR);
+<<<<<<< HEAD
 
+=======
+}
+
+void printOdometryInfo(){
+>>>>>>> Racetrack-Laboratory
   Serial.print(thetaRight);
   Serial.print(",");
   Serial.print(thetaLeft);
@@ -803,6 +1034,26 @@ void loop(){
       move(dt);
     }
 
+<<<<<<< HEAD
+=======
+    if(velocityTrace && running){
+      Serial.print("#VT,");
+      Serial.print(millis());
+      Serial.print(",");
+      Serial.print(targetL,4);
+      Serial.print(",");
+      Serial.print(targetR,4);
+      Serial.print(",");
+      Serial.print(velocityL,4);
+      Serial.print(",");
+      Serial.print(velocityR,4);
+      Serial.print(",");
+      Serial.print(pwmL);
+      Serial.print(",");
+      Serial.println(pwmR);
+    }
+
+>>>>>>> Racetrack-Laboratory
     if(encoderValid && encoderReady &&
        millis()-odomPrintT>=50){
 
@@ -811,8 +1062,18 @@ void loop(){
     }
   }
 
+<<<<<<< HEAD
   if(millis()-printT>=1000){
     printT = millis();
     printInfos();
+=======
+  if(millis()-printT>=500){
+    printT = millis();
+
+    if(printVelocityNext) printVelocityInfo();
+    else printOdometryInfo();
+
+    printVelocityNext = !printVelocityNext;
+>>>>>>> Racetrack-Laboratory
   }
 }
