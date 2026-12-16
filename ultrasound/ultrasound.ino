@@ -1,113 +1,173 @@
-import time
-import serial
-import rclpy
-from rclpy.node import Node
-from std_msgs.msg import String, Bool
+#include <Servo.h>
 
+Servo myservo;
 
-class UltrasoundNode(Node):
-    def __init__(self):
-        super().__init__('ultrasound_node')
-        self.declare_parameter('port', '/dev/ttyACM0')
-        self.serial_port = serial.Serial(
-            self.get_parameter('port').value, 9600, timeout=0, write_timeout=0.2
-        )
+const int trigPin = 9;
+const int echoPin = 10;
+const int servoPin = 4;
 
-        self.publisher_ = self.create_publisher(String, '/ultrasound_topic', 10)
-        self.obstaclePublisher = self.create_publisher(Bool, '/obstacle_detected', 1)
+const int minAngle = 10;
+const int maxAngle = 170;
+const int angleStep = 10;
+const int settlingTime = 70;
 
-        self.buffer = b''
-        self.started = False
-        self.bootDeadline = time.monotonic() + 2.0
-        self.obstacleDetected = True
-        self.clearCount = 0
+const float stopDistance = 30.0;
+const float resumeDistance = 35.0;
 
-        self.timer = self.create_timer(0.02, self.timer_callback)
-        self.keepaliveTimer = self.create_timer(0.10, self.publishState)
-        self.publishState()
-        self.get_logger().info('Ultrasound node ready on ' + self.get_parameter('port').value)
+const unsigned long heartbeatTimeout = 1500;
 
-    def publishState(self):
-        self.obstaclePublisher.publish(Bool(data=self.obstacleDetected))
+const float slope = 0.988593;
+const float offset = 0.075130;
 
-    def setObstacle(self, state, reason):
-        if state:
-            self.clearCount = 0
-        if self.obstacleDetected != state:
-            self.obstacleDetected = state
-            self.get_logger().info(('HOLD: ' if state else 'CLEAR: ') + reason)
-            self.publishState()
+const int samples = 8;
+const float distances[samples] = {5, 20, 40, 60, 65, 80, 100, 150};
+const float variances[samples] = {
+  0.002356, 0.001256, 0.022639, 0.041715,
+  0.033883, 0.250141, 0.392338, 0.321790
+};
 
-    def processMeasurement(self, line):
-        parts = line.split(',')
-        if len(parts) != 6:
-            return
+enum State { IDLE, SCANNING, OBSTACLE_HOLD };
+enum Measurement { NEAR, CLEAR, BETWEEN };
 
-        result = parts[5].strip()
-        if result not in ('NEAR', 'CLEAR', 'BETWEEN'):
-            return
+State state = IDLE;
+int pos = 90;
+int direction = 1;
+int clearCount = 0;
+unsigned long lastHeartbeat = 0;
 
-        self.publisher_.publish(String(data=','.join(parts[:5])))
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  digitalWrite(trigPin, LOW);
+  Serial.begin(9600);
+  myservo.attach(servoPin);
+  myservo.write(pos);
+  delay(1000);
+}
 
-        if result == 'NEAR':
-            self.setObstacle(True, 'Obstacle detected')
-        elif result == 'CLEAR':
-            self.clearCount += 1
-            if self.clearCount >= 3:
-                self.setObstacle(False, 'Path clear')
-        else:
-            self.clearCount = 0
+float calibrateDistance(float rawCm) {
+  return (rawCm - offset) / slope;
+}
 
-    def timer_callback(self):
-        try:
-            if not self.started:
-                if time.monotonic() < self.bootDeadline:
-                    return
-                self.serial_port.reset_input_buffer()
-                self.serial_port.write(b'a')
-                self.started = True
-                self.get_logger().info('Ultrasound sweep started')
-                return
+float calculateVariance(float distance) {
+  for (int i = 0; i < samples - 1; i++) {
+    if (distance >= distances[i] && distance <= distances[i + 1]) {
+      float ratio = (distance - distances[i]) / (distances[i + 1] - distances[i]);
+      float rawVariance = variances[i] + ratio * (variances[i + 1] - variances[i]);
+      return rawVariance / (slope * slope);
+    }
+  }
+  return -1.0;
+}
 
-            waiting = self.serial_port.in_waiting
-            if not waiting:
-                return
+void stopScanning() {
+  state = IDLE;
+  pos = 90;
+  direction = 1;
+  clearCount = 0;
+  myservo.write(pos);
+}
 
-            self.buffer += self.serial_port.read(waiting)
-            while b'\n' in self.buffer:
-                line, self.buffer = self.buffer.split(b'\n', 1)
-                line = line.decode('ascii', errors='replace').strip()
-                if line:
-                    self.processMeasurement(line)
-        except serial.SerialException as error:
-            self.setObstacle(True, 'Serial error')
-            self.get_logger().error(str(error))
-            self.timer.cancel()
+void readCommand() {
+  while (Serial.available()) {
+    char command = Serial.read();
+    if (command == 'a') {
+      lastHeartbeat = millis();
+      if (state == IDLE) state = SCANNING;
+    } else if (command == 'h' && state != IDLE) {
+      lastHeartbeat = millis();
+    } else if (command == 's') {
+      stopScanning();
+    }
+  }
+}
 
-    def destroy_node(self):
-        self.setObstacle(True, 'Shutdown')
-        if self.serial_port.is_open:
-            try:
-                self.serial_port.write(b's')
-            except serial.SerialException:
-                pass
-            finally:
-                self.serial_port.close()
-        super().destroy_node()
+int printResult(const char* status, int result) {
+  Serial.print(status);
+  Serial.print(",");
+  if (result == NEAR) Serial.println("NEAR");
+  else if (result == CLEAR) Serial.println("CLEAR");
+  else Serial.println("BETWEEN");
+  return result;
+}
 
+int measureDistance(int angle) {
+  delay(settlingTime);
 
-def main(args=None):
-    rclpy.init(args=args)
-    node = UltrasoundNode()
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        node.destroy_node()
-        if rclpy.ok():
-            rclpy.shutdown()
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
 
+  long duration = pulseIn(echoPin, HIGH, 30000);
 
-if __name__ == '__main__':
-    main()
+  Serial.print(angle);
+  Serial.print(",");
+
+  if (duration == 0) {
+    Serial.print("NA,NA,NA,");
+    return printResult("NO_ECHO", CLEAR);
+  }
+
+  float distancecm = duration * 0.034 / 2.0;
+  Serial.print(distancecm, 2);
+  Serial.print(",");
+
+  if (distancecm < 2.0 || distancecm > 400.0) {
+    Serial.print("NA,NA,");
+    return printResult("INVALID", distancecm < 2.0 ? NEAR : CLEAR);
+  }
+
+  float correctedDistance = calibrateDistance(distancecm);
+  float variance = calculateVariance(correctedDistance);
+
+  if (variance < 0.0) {
+    Serial.print("NA,NA,");
+    return printResult("OUT_OF_MODEL", distancecm <= stopDistance ? NEAR : CLEAR);
+  }
+
+  Serial.print(correctedDistance, 2);
+  Serial.print(",");
+  Serial.print(variance, 6);
+  Serial.print(",");
+
+  float lowerDistance = correctedDistance - 3.0 * sqrt(variance);
+  if (lowerDistance <= stopDistance) return printResult("OK", NEAR);
+  if (lowerDistance > resumeDistance) return printResult("OK", CLEAR);
+  return printResult("OK", BETWEEN);
+}
+
+void loop() {
+  readCommand();
+
+  if (state != IDLE && millis() - lastHeartbeat >= heartbeatTimeout) {
+    stopScanning();
+  }
+
+  if (state == IDLE) {
+    delay(5);
+    return;
+  }
+
+  int result = measureDistance(pos);
+
+  if (state == SCANNING && result == NEAR) {
+    state = OBSTACLE_HOLD;
+    clearCount = 0;
+  } else if (state == OBSTACLE_HOLD) {
+    clearCount = (result == CLEAR) ? clearCount + 1 : 0;
+
+    if (clearCount >= 3) {
+      state = SCANNING;
+      clearCount = 0;
+    }
+  }
+
+  if (state == SCANNING) {
+    if (pos >= maxAngle) direction = -1;
+    else if (pos <= minAngle) direction = 1;
+    pos += direction * angleStep;
+    myservo.write(pos);
+  }
+}
