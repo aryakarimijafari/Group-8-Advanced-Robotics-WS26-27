@@ -19,7 +19,9 @@ setup(
     license='TODO: License declaration',
     tests_require=['pytest'],
     entry_points={
-        'console_scripts': ['serial_node_ACM0= serial_node.serial_node_ACM0:main',
+        'console_scripts': [
+            'serial_node_ACM0 = serial_node.serial_node_ACM0:main',
+            'ultrasound_pub = serial_node.ultrasound_pub:main',
         ],
     },
 )
