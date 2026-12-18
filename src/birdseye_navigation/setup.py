@@ -1,5 +1,3 @@
-import os
-from glob import glob
 from setuptools import find_packages, setup
 
 package_name = 'birdseye_navigation'
@@ -11,7 +9,6 @@ setup(
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -22,9 +19,9 @@ setup(
     entry_points={
         'console_scripts': [
             'birdseye_calibration = birdseye_navigation.birdseye_calibration:main',
-            'lane_detection = birdseye_navigation.lane_detection:main',
             'navigation = birdseye_navigation.navigation:main',
             'birdseye_view = birdseye_navigation.birdseye_view:main',
+            'birdseye_debug_view = birdseye_navigation.birdseye_debug_view:main',
         ],
     },
 )

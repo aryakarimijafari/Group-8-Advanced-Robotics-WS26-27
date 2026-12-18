@@ -1,15 +1,8 @@
-<<<<<<< HEAD
-
-=======
->>>>>>> Racetrack-Laboratory
 import csv
 import json
 import math
 import os
-<<<<<<< HEAD
-=======
 import threading
->>>>>>> Racetrack-Laboratory
 import time
 from datetime import datetime
 import serial
@@ -80,27 +73,17 @@ class SerialNodeACM0(Node):
     def __init__(self):
         super().__init__('serial_node')
 
-<<<<<<< HEAD
-        self.declare_parameter('port','/dev/ttyACM0')
-=======
         self.declare_parameter('port','/dev/serial/by-id/usb-Arduino_Nano_33_BLE_DF2751624D5A1E51-if00')
->>>>>>> Racetrack-Laboratory
         self.declare_parameter('use_ultrasound',True,ParameterDescriptor(read_only=True))
         self.declare_parameter('log_csv',False)
 
         self.useUltrasound = self.get_parameter('use_ultrasound').value
 
-<<<<<<< HEAD
-        self.serial_port = serial.Serial(
-            self.get_parameter('port').value,
-            115200,timeout=0,write_timeout=.05
-=======
         # Reads block for at most 50 ms in the reader thread; writes come from the
         # ROS callbacks and the reader thread, so they are serialised by self.lock.
         self.serial_port = serial.Serial(
             self.get_parameter('port').value,
             115200,timeout=.05,write_timeout=.05
->>>>>>> Racetrack-Laboratory
         )
         self.lock = threading.RLock()
 
@@ -160,32 +143,16 @@ class SerialNodeACM0(Node):
         self.obstacleTimer = self.create_timer(.1,self.sendObstacleState)
         self.sendObstacleState()
 
-<<<<<<< HEAD
-        self.timer = self.create_timer(.01,self.read_serial_data)
-=======
         # A reader thread waits for serial bytes instead of polling the port at
         # 100 Hz with a ROS timer, which used a lot of CPU on the Raspberry Pi.
         self.running = True
         self.reader = threading.Thread(target=self.readLoop,name='serial_reader',daemon=True)
         self.reader.start()
->>>>>>> Racetrack-Laboratory
 
         self.get_logger().info(
             f'Serial bridge ready at 115200 baud; ultrasound={self.useUltrasound}')
 
     def write(self,packet):
-<<<<<<< HEAD
-        try:
-            self.serial_port.write(packet.encode('ascii'))
-            return True
-
-        except (serial.SerialException,UnicodeError) as error:
-            self.pendingStart = None
-            self.get_logger().error(str(error),throttle_duration_sec=2.)
-            return False
-
-    def command_callback(self,msg):
-=======
         with self.lock:
             try:
                 self.serial_port.write(packet.encode('ascii'))
@@ -201,7 +168,6 @@ class SerialNodeACM0(Node):
             self.handleCommand(msg)
 
     def handleCommand(self,msg):
->>>>>>> Racetrack-Laboratory
         command = msg.data.strip()
 
         if command=='s':
@@ -220,128 +186,15 @@ class SerialNodeACM0(Node):
             self.get_logger().warning('Unsupported manual command')
 
     def vision_callback(self,msg):
-<<<<<<< HEAD
-=======
         with self.lock:
             self.handleVision(msg)
 
     def handleVision(self,msg):
->>>>>>> Racetrack-Laboratory
         try:
             packet = visionPacket(
                 json.loads(msg.data),
                 self.get_clock().now().nanoseconds
             )
-<<<<<<< HEAD
-
-        except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
-            packet = FAULT
-
-        fields = packet.strip().split(',')
-        state = (fields[1],fields[4])
-
-        if state!=self.lastVisionState:
-            self.get_logger().info('Vision: '+packet.strip())
-            self.lastVisionState = state
-
-        now = time.monotonic()
-
-        if self.pendingStart is not None and now>self.startDeadline:
-            self.pendingStart = None
-            self.get_logger().warning('Start request expired')
-
-        if (
-            self.pendingStart is not None and
-            fields[1]=='1' and
-            fields[4] in ('1','2') and
-            now-self.lastStartAttempt>=.20
-        ):
-            self.sendObstacleState()
-
-            if self.pendingStart is not None and self.write(packet):
-                self.write(self.pendingStart)
-                self.lastStartAttempt = now
-
-        else:
-            self.write(packet)
-
-    def obstacle_callback(self,msg):
-        self.obstacleDetected = msg.data
-        self.lastObstacleTime = time.monotonic()
-        self.sendObstacleState()
-
-    def sendObstacleState(self):
-        if self.pendingStart is not None and time.monotonic()>self.startDeadline:
-            self.pendingStart = None
-            self.get_logger().warning('Start request expired')
-
-        if not self.useUltrasound:
-            self.write('O,0\n')
-            return
-
-        stale = (
-            self.lastObstacleTime is None or
-            time.monotonic()-self.lastObstacleTime>self.obstacleTimeout
-        )
-
-        blocked = self.obstacleDetected or stale
-        self.write(f'O,{int(blocked)}\n')
-
-    def resetEncoder(self,reason):
-        self.pendingStart = None
-        self.lastRaw = None
-        self.lastEncoderStamp = 0
-
-        self.encoderResetPub.publish(Empty())
-        self.write(FAULT)
-
-        self.get_logger().warning(
-            reason,throttle_duration_sec=1.)
-
-    def publishEncoder(self,sample,rosReceipt):
-        raw,right,left,state = sample
-
-        if self.lastRaw is not None:
-            dt = (raw-self.lastRaw)&0xffffffff
-
-            if dt==0:
-                return
-
-            if dt>=2**31:
-                self.resetEncoder('Arduino uptime reset')
-
-        if rosReceipt<=self.lastEncoderStamp:
-            return
-
-        self.lastRaw = raw
-        self.lastEncoderStamp = rosReceipt
-
-        msg = JointState()
-        msg.header.stamp.sec = rosReceipt//10**9
-        msg.header.stamp.nanosec = rosReceipt%10**9
-        msg.header.frame_id = 'base_link'
-        msg.name = ['left_wheel','right_wheel']
-        msg.position = [math.radians(left),math.radians(right)]
-
-        self.encoderPub.publish(msg)
-
-        self.statusPub.publish(String(data=json.dumps(dict(
-            state=state,
-            source_stamp_ns=rosReceipt
-        ))))
-
-        if state=='RUNNING' and self.pendingStart is not None:
-            self.pendingStart = None
-
-    def read_serial_data(self):
-        try:
-            waiting = self.serial_port.in_waiting
-
-            if not waiting:
-                return
-
-            self.serial_buffer += self.serial_port.read(waiting)
-=======
 
         except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
             packet = FAULT
@@ -470,7 +323,6 @@ class SerialNodeACM0(Node):
     def read_serial_data(self,data):
         try:
             self.serial_buffer += data
->>>>>>> Racetrack-Laboratory
             rosReceipt = self.get_clock().now().nanoseconds
             self.lastReadError = False
 
@@ -552,12 +404,9 @@ class SerialNodeACM0(Node):
                 self.resetEncoder(str(error))
 
     def destroy_node(self):
-<<<<<<< HEAD
-=======
         self.running = False
         self.reader.join(.5)
 
->>>>>>> Racetrack-Laboratory
         if self.serial_port.is_open:
             self.write('O,1\n')
             self.write('s')
